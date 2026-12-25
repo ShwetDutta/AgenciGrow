@@ -9,6 +9,7 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CalendlyModal from './components/CalendlyModal';
+import Preloader from './components/Preloader';
 
 const App: React.FC = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -21,6 +22,8 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-canvas text-ivory flex flex-col relative">
+      <Preloader />
+
       {/* Subtle architectural film grain carried across the entire site */}
       <div className="grain-overlay" aria-hidden="true" />
 
