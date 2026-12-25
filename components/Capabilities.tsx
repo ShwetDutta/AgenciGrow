@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { CAPABILITIES, ENGAGEMENT_MODELS } from '../data/site';
+import { CAPABILITIES } from '../data/site';
 import SectionHeader from './SectionHeader';
 import { EDITORIAL_EASE, Reveal } from './Reveal';
 
@@ -12,8 +12,9 @@ const Capabilities: React.FC = () => {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="atmo-section atmo-bg-c atmo-grain w-full text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-hidden"
+      className="atmo-section atmo-bg-c atmo-grain w-full text-ivory section-pad scroll-mt-16 overflow-hidden"
     >
+      <div className="section-seam" aria-hidden="true" />
       <div className="editorial-container">
         <SectionHeader
           index="03"
@@ -125,37 +126,6 @@ const Capabilities: React.FC = () => {
             </div>
           </div>
         </Reveal>
-
-        <div className="mt-14 md:mt-16 pt-10 border-t border-line">
-          <Reveal>
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-              <span className="eyebrow text-ivory">Ways to Engage</span>
-              <span className="font-sans text-[12px] text-muted">
-                Starting structures — scoped individually around each business.
-              </span>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-            {ENGAGEMENT_MODELS.map((offer, idx) => (
-              <Reveal key={offer.name} delay={idx * 0.06}>
-                <div className="pt-5 border-t border-line-subtle flex flex-col justify-between h-full">
-                  <div>
-                    <span className="eyebrow text-accent block mb-3">
-                      {offer.model}
-                    </span>
-                    <h3 className="font-serif text-[1.75rem] leading-[1.1] text-ivory mb-2.5">
-                      {offer.name}
-                    </h3>
-                    <p className="font-sans text-[14px] leading-[1.6] text-secondary">
-                      {offer.purpose}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

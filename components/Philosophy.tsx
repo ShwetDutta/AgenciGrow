@@ -51,6 +51,7 @@ const Philosophy: React.FC = () => {
       aria-labelledby="philosophy-heading"
       className="atmo-section atmo-bg-a atmo-grain w-full text-ivory py-10 md:py-12 lg:py-14 overflow-hidden scroll-mt-[56px] lg:scroll-mt-[60px]"
     >
+      <div className="section-seam opacity-75" aria-hidden="true" />
       <div className="relative z-10 editorial-container">
         <SectionHeader
           index="01"

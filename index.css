@@ -81,6 +81,8 @@
     background-repeat: repeat;
     background-size: 160px 160px;
     mix-blend-mode: overlay;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 130px, #000 calc(100% - 130px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 130px, #000 calc(100% - 130px), transparent 100%);
   }
 
   .atmo-grain > .editorial-container {
@@ -88,86 +90,124 @@
     z-index: 1;
   }
 
-  /* Variation A — Philosophy (upper-right mist + lower-left counter-glow) */
-  .atmo-bg-a {
-    background-image:
-      linear-gradient(180deg, #171716 0%, rgba(23, 23, 22, 0) 110px, rgba(23, 23, 22, 0) calc(100% - 90px), #131312 100%),
-      radial-gradient(58% 68% at 88% 24%, rgba(196, 194, 188, 0.25) 0%, rgba(120, 118, 114, 0.11) 40%, rgba(18, 18, 17, 0) 74%),
-      radial-gradient(48% 58% at 14% 90%, rgba(154, 152, 146, 0.15) 0%, rgba(80, 79, 76, 0.05) 45%, rgba(18, 18, 17, 0) 78%),
-      linear-gradient(180deg, #171716 0%, #141413 22%, #121211 78%, #131312 100%);
+  /* Subtle tapered inset rule marking the end of each section without a hard full-width cut */
+  .section-seam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 2;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
   }
 
-  /* Variation B — Selected Work intro (soft left horizon + quiet right pool) */
+  .section-seam::before {
+    content: '';
+    display: block;
+    width: 100%;
+    max-width: 1152px;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(242, 240, 234, 0.08) 14%,
+      rgba(242, 240, 234, 0.22) 50%,
+      rgba(242, 240, 234, 0.08) 86%,
+      transparent 100%
+    );
+  }
+
+  /* Variation A — Philosophy (melts from Hero #171716, exits into shared seam #121211) */
+  .atmo-bg-a {
+    background-image:
+      linear-gradient(180deg, #171716 0%, rgba(23, 23, 22, 0.52) 72px, rgba(23, 23, 22, 0) 180px, rgba(18, 18, 17, 0) calc(100% - 150px), rgba(18, 18, 17, 0.65) calc(100% - 60px), #121211 100%),
+      radial-gradient(58% 68% at 88% 28%, rgba(196, 194, 188, 0.25) 0%, rgba(120, 118, 114, 0.11) 40%, rgba(18, 18, 17, 0) 74%),
+      radial-gradient(48% 58% at 14% 82%, rgba(154, 152, 146, 0.15) 0%, rgba(80, 79, 76, 0.05) 45%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #171716 0%, #141413 24%, #121211 100%);
+  }
+
+  /* Variation B — Selected Work intro (shared #121211 seam top & bottom) */
   .atmo-bg-b {
     background-image:
-      radial-gradient(54% 85% at 16% 32%, rgba(182, 180, 174, 0.20) 0%, rgba(108, 106, 102, 0.08) 42%, rgba(18, 18, 17, 0) 74%),
-      radial-gradient(48% 70% at 86% 74%, rgba(164, 162, 156, 0.13) 0%, rgba(86, 85, 82, 0.04) 48%, rgba(18, 18, 17, 0) 78%),
-      linear-gradient(180deg, #131312 0%, #151514 55%, #121211 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.45) 56px, rgba(18, 18, 17, 0) 130px, rgba(18, 18, 17, 0) calc(100% - 96px), rgba(18, 18, 17, 0.65) calc(100% - 36px), #121211 100%),
+      radial-gradient(54% 85% at 16% 52%, rgba(182, 180, 174, 0.20) 0%, rgba(108, 106, 102, 0.08) 42%, rgba(18, 18, 17, 0) 74%),
+      radial-gradient(48% 70% at 86% 64%, rgba(164, 162, 156, 0.13) 0%, rgba(86, 85, 82, 0.04) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #151514 52%, #121211 100%);
   }
 
   /* Variation B1/B2/B3 — Subtle distinct washes for each stacked project sheet */
   .atmo-sheet-0 {
-    background-color: #131312;
+    background-color: #121211;
     background-image:
-      radial-gradient(60% 45% at 84% 12%, rgba(188, 186, 180, 0.18) 0%, rgba(110, 108, 104, 0.07) 44%, rgba(19, 19, 18, 0) 76%),
-      radial-gradient(52% 48% at 10% 72%, rgba(148, 146, 140, 0.14) 0%, rgba(76, 75, 72, 0.05) 48%, rgba(19, 19, 18, 0) 78%),
-      linear-gradient(180deg, #161615 0%, #121211 50%, #141413 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0) 120px, rgba(18, 18, 17, 0) calc(100% - 120px), #121211 100%),
+      radial-gradient(60% 45% at 84% 16%, rgba(188, 186, 180, 0.18) 0%, rgba(110, 108, 104, 0.07) 44%, rgba(18, 18, 17, 0) 76%),
+      radial-gradient(52% 48% at 10% 72%, rgba(148, 146, 140, 0.14) 0%, rgba(76, 75, 72, 0.05) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #151514 20%, #121211 55%, #141413 85%, #121211 100%);
   }
 
   .atmo-sheet-1 {
     background-color: #121211;
     background-image:
-      radial-gradient(58% 42% at 18% 14%, rgba(184, 182, 176, 0.19) 0%, rgba(105, 104, 100, 0.08) 42%, rgba(18, 18, 17, 0) 75%),
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0) 110px, rgba(18, 18, 17, 0) calc(100% - 110px), #121211 100%),
+      radial-gradient(58% 42% at 18% 18%, rgba(184, 182, 176, 0.19) 0%, rgba(105, 104, 100, 0.08) 42%, rgba(18, 18, 17, 0) 75%),
       radial-gradient(55% 50% at 88% 66%, rgba(160, 158, 152, 0.15) 0%, rgba(82, 80, 77, 0.05) 46%, rgba(18, 18, 17, 0) 78%),
-      linear-gradient(180deg, #151514 0%, #111110 55%, #131312 100%);
+      linear-gradient(180deg, #121211 0%, #151514 22%, #111110 58%, #131312 85%, #121211 100%);
   }
 
   .atmo-sheet-2 {
-    background-color: #131312;
+    background-color: #121211;
     background-image:
-      radial-gradient(64% 48% at 76% 18%, rgba(190, 188, 182, 0.19) 0%, rgba(112, 110, 105, 0.08) 42%, rgba(19, 19, 18, 0) 76%),
-      radial-gradient(50% 44% at 18% 82%, rgba(146, 144, 138, 0.14) 0%, rgba(74, 73, 70, 0.04) 48%, rgba(19, 19, 18, 0) 78%),
-      linear-gradient(180deg, #161615 0%, #121211 52%, #141413 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0) 110px, rgba(18, 18, 17, 0) calc(100% - 180px), rgba(18, 18, 17, 0.65) calc(100% - 70px), #121211 100%),
+      radial-gradient(64% 48% at 76% 20%, rgba(190, 188, 182, 0.19) 0%, rgba(112, 110, 105, 0.08) 42%, rgba(18, 18, 17, 0) 76%),
+      radial-gradient(50% 44% at 18% 76%, rgba(146, 144, 138, 0.14) 0%, rgba(74, 73, 70, 0.04) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #151514 20%, #121211 55%, #141413 82%, #121211 100%);
   }
 
-  /* Variation C — Capabilities (broad upper-left cool mist + warm lower-right stone) */
+  /* Variation C — Capabilities (broad upper-left cool mist + warm lower-right stone, #121211 seams) */
   .atmo-bg-c {
     background-image:
-      radial-gradient(65% 52% at 14% 22%, rgba(190, 188, 182, 0.21) 0%, rgba(115, 113, 108, 0.09) 42%, rgba(20, 20, 19, 0) 74%),
-      radial-gradient(55% 50% at 88% 84%, rgba(170, 166, 158, 0.16) 0%, rgba(92, 90, 86, 0.05) 48%, rgba(20, 20, 19, 0) 78%),
-      linear-gradient(180deg, #161615 0%, #141413 45%, #121211 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.58) 72px, rgba(18, 18, 17, 0) 175px, rgba(18, 18, 17, 0) calc(100% - 165px), rgba(18, 18, 17, 0.62) calc(100% - 62px), #121211 100%),
+      radial-gradient(65% 52% at 14% 26%, rgba(190, 188, 182, 0.21) 0%, rgba(115, 113, 108, 0.09) 42%, rgba(18, 18, 17, 0) 74%),
+      radial-gradient(55% 50% at 88% 78%, rgba(170, 166, 158, 0.16) 0%, rgba(92, 90, 86, 0.05) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #151514 42%, #121211 100%);
   }
 
-  /* Variation D — Approach (diagonal architectural light shaft across center-right) */
+  /* Variation D — Approach (diagonal architectural light shaft, #121211 seams) */
   .atmo-bg-d {
     background-image:
-      radial-gradient(56% 70% at 72% 38%, rgba(188, 186, 180, 0.20) 0%, rgba(112, 110, 106, 0.08) 44%, rgba(18, 18, 17, 0) 76%),
-      radial-gradient(46% 52% at 12% 18%, rgba(150, 148, 142, 0.14) 0%, rgba(80, 78, 75, 0.04) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.55) 70px, rgba(18, 18, 17, 0) 165px, rgba(18, 18, 17, 0) calc(100% - 165px), rgba(18, 18, 17, 0.62) calc(100% - 62px), #121211 100%),
+      radial-gradient(56% 70% at 72% 40%, rgba(188, 186, 180, 0.20) 0%, rgba(112, 110, 106, 0.08) 44%, rgba(18, 18, 17, 0) 76%),
+      radial-gradient(46% 52% at 12% 24%, rgba(150, 148, 142, 0.14) 0%, rgba(80, 78, 75, 0.04) 48%, rgba(18, 18, 17, 0) 78%),
       linear-gradient(180deg, #121211 0%, #141413 50%, #121211 100%);
   }
 
-  /* Variation E — About (lower-right atmospheric halo + soft upper-left haze) */
+  /* Variation E — About (lower-right atmospheric halo, #121211 seams) */
   .atmo-bg-e {
     background-image:
-      radial-gradient(60% 72% at 82% 80%, rgba(192, 190, 184, 0.22) 0%, rgba(116, 114, 110, 0.09) 42%, rgba(20, 20, 19, 0) 76%),
-      radial-gradient(50% 62% at 18% 22%, rgba(152, 150, 144, 0.15) 0%, rgba(82, 80, 76, 0.05) 48%, rgba(20, 20, 19, 0) 78%),
-      linear-gradient(180deg, #131312 0%, #151514 48%, #121211 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.55) 56px, rgba(18, 18, 17, 0) 130px, rgba(18, 18, 17, 0) calc(100% - 130px), rgba(18, 18, 17, 0.65) calc(100% - 50px), #121211 100%),
+      radial-gradient(60% 72% at 82% 72%, rgba(192, 190, 184, 0.22) 0%, rgba(116, 114, 110, 0.09) 42%, rgba(18, 18, 17, 0) 76%),
+      radial-gradient(50% 62% at 18% 28%, rgba(152, 150, 144, 0.15) 0%, rgba(82, 80, 76, 0.05) 48%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #151514 48%, #121211 100%);
   }
 
-  /* Variation F — Contact (broad moody crown glow fading to obsidian) */
+  /* Variation F — Contact (broad moody crown glow fading cleanly to #121211 seam) */
   .atmo-bg-f {
     background-image:
-      radial-gradient(68% 58% at 24% 26%, rgba(194, 192, 186, 0.22) 0%, rgba(118, 116, 112, 0.09) 42%, rgba(18, 18, 17, 0) 75%),
-      radial-gradient(52% 60% at 86% 78%, rgba(158, 156, 150, 0.15) 0%, rgba(84, 82, 78, 0.05) 46%, rgba(18, 18, 17, 0) 78%),
-      linear-gradient(180deg, #121211 0%, #141413 42%, #111110 100%);
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.58) 70px, rgba(18, 18, 17, 0) 165px, rgba(18, 18, 17, 0) calc(100% - 165px), rgba(18, 18, 17, 0.68) calc(100% - 60px), #121211 100%),
+      radial-gradient(68% 58% at 24% 30%, rgba(194, 192, 186, 0.22) 0%, rgba(118, 116, 112, 0.09) 42%, rgba(18, 18, 17, 0) 75%),
+      radial-gradient(52% 60% at 86% 74%, rgba(158, 156, 150, 0.15) 0%, rgba(84, 82, 78, 0.05) 46%, rgba(18, 18, 17, 0) 78%),
+      linear-gradient(180deg, #121211 0%, #141413 42%, #121211 100%);
   }
 
-  /* Variation G — Footer (quiet architectural vignette anchoring the giant wordmark) */
+  /* Variation G — Footer (melts from Contact #121211 into obsidian vignette) */
   .atmo-bg-g {
     background-image:
-      radial-gradient(64% 68% at 50% 8%, rgba(176, 174, 168, 0.17) 0%, rgba(96, 94, 90, 0.06) 44%, rgba(17, 17, 16, 0) 76%),
+      linear-gradient(180deg, #121211 0%, rgba(18, 18, 17, 0.55) 60px, rgba(18, 18, 17, 0) 150px, rgba(17, 17, 16, 0) 100%),
+      radial-gradient(64% 68% at 50% 18%, rgba(176, 174, 168, 0.17) 0%, rgba(96, 94, 90, 0.06) 44%, rgba(17, 17, 16, 0) 76%),
       radial-gradient(50% 52% at 88% 92%, rgba(150, 148, 142, 0.13) 0%, rgba(74, 73, 70, 0.04) 48%, rgba(17, 17, 16, 0) 78%),
-      linear-gradient(180deg, #111110 0%, #141413 55%, #111110 100%);
+      linear-gradient(180deg, #121211 0%, #141413 55%, #111110 100%);
   }
 }
 

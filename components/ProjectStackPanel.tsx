@@ -105,7 +105,7 @@ const ProjectStackPanel: React.FC<ProjectStackPanelProps> = ({
       className={`sticky w-full overflow-hidden ${sheetClass} ${
         isFirst
           ? ''
-          : 'border-t border-line shadow-[0_-28px_70px_rgba(0,0,0,0.72)]'
+          : 'border-t border-ivory/[0.08] shadow-[0_-36px_90px_rgba(0,0,0,0.68)]'
       }`}
     >
       <div

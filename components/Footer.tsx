@@ -32,7 +32,8 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="atmo-section atmo-bg-g atmo-grain w-full text-ivory border-t border-line overflow-hidden">
+    <footer className="atmo-section atmo-bg-g atmo-grain w-full text-ivory overflow-hidden">
+      <div className="section-seam" aria-hidden="true" />
       <div className="editorial-container pt-14 md:pt-16 pb-8 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 md:pb-14 border-b border-line-subtle">
           <div className="md:col-span-5 space-y-4">
@@ -123,7 +124,8 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Giant Full-Width Official Wordmark Closing Signature */}
-      <div className="w-full border-t border-line-subtle overflow-hidden">
+      <div className="relative w-full overflow-hidden">
+        <div className="section-seam opacity-80" aria-hidden="true" />
         <Reveal y={16} duration={0.85}>
           <a
             href="#top"

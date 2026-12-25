@@ -22,8 +22,9 @@ const Approach: React.FC = () => {
     <section
       id="approach"
       aria-labelledby="approach-heading"
-      className="atmo-section atmo-bg-d atmo-grain w-full text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-x-clip"
+      className="atmo-section atmo-bg-d atmo-grain w-full text-ivory section-pad scroll-mt-16 overflow-x-clip"
     >
+      <div className="section-seam" aria-hidden="true" />
       <div className="editorial-container">
         <SectionHeader
           index="04"

@@ -104,24 +104,6 @@ export const CAPABILITIES = [
   },
 ] as const;
 
-export const ENGAGEMENT_MODELS = [
-  {
-    name: 'Digital Foundation',
-    purpose: 'Establish or improve a business’s brand and digital presence.',
-    model: 'Project fee',
-  },
-  {
-    name: 'Growth Management',
-    purpose: 'Provide consistent marketing and content execution.',
-    model: 'Monthly retainer',
-  },
-  {
-    name: 'Growth Partnership',
-    purpose: 'Provide an integrated strategy, technology and marketing function.',
-    model: 'Custom engagement',
-  },
-] as const;
-
 export const APPROACH_STEPS = [
   {
     number: '01',
