@@ -5,6 +5,7 @@ import { Reveal } from './Reveal';
 import ExpertSpannersCase from './work/ExpertSpannersCase';
 import CandlesAndWicksCase from './work/CandlesAndWicksCase';
 import MuscleLegacyCase from './work/MuscleLegacyCase';
+import ProjectStackPanel from './ProjectStackPanel';
 import {
   CarouselModal,
   LightboxModal,
@@ -49,7 +50,7 @@ const SelectedWork: React.FC = () => {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="w-full bg-canvas text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-x-clip"
+      className="atmo-section atmo-bg-b atmo-grain w-full text-ivory pt-16 md:pt-20 lg:pt-24 border-t border-line-subtle scroll-mt-16 overflow-x-clip"
     >
       <div className="editorial-container">
         <SectionHeader
@@ -75,17 +76,30 @@ const SelectedWork: React.FC = () => {
             </p>
           </Reveal>
         </div>
+      </div>
 
-        <ExpertSpannersCase onOpenLightbox={setLightboxItem} />
-        <CandlesAndWicksCase
-          onOpenLightbox={setLightboxItem}
-          onOpenCarousel={openCandlesCarousel}
-          onOpenVideo={setVideoItem}
-        />
-        <MuscleLegacyCase
-          onOpenLightbox={setLightboxItem}
-          onOpenCarousel={openMuscleCarousel}
-        />
+      {/* Stacked full-project curtain panels: each scrolls completely, then pins as the next rises over it */}
+      <div className="relative w-full">
+        <ProjectStackPanel index={0} isFirst>
+          <ExpertSpannersCase onOpenLightbox={setLightboxItem} />
+        </ProjectStackPanel>
+
+        <ProjectStackPanel index={1}>
+          <CandlesAndWicksCase
+            onOpenLightbox={setLightboxItem}
+            onOpenCarousel={openCandlesCarousel}
+            onOpenVideo={setVideoItem}
+          />
+        </ProjectStackPanel>
+
+        <ProjectStackPanel index={2}>
+          <div className="pb-16 md:pb-24">
+            <MuscleLegacyCase
+              onOpenLightbox={setLightboxItem}
+              onOpenCarousel={openMuscleCarousel}
+            />
+          </div>
+        </ProjectStackPanel>
       </div>
 
       <LightboxModal

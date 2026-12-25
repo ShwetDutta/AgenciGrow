@@ -32,7 +32,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="w-full bg-canvas text-ivory border-t border-line">
+    <footer className="atmo-section atmo-bg-g atmo-grain w-full text-ivory border-t border-line overflow-hidden">
       <div className="editorial-container pt-14 md:pt-16 pb-8 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 md:pb-14 border-b border-line-subtle">
           <div className="md:col-span-5 space-y-4">

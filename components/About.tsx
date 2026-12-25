@@ -8,7 +8,7 @@ const About: React.FC = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="w-full bg-surface text-ivory section-pad border-t border-line-subtle scroll-mt-16"
+      className="atmo-section atmo-bg-e atmo-grain w-full text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-hidden"
     >
       <div className="editorial-container">
         <SectionHeader

@@ -22,7 +22,7 @@ const Approach: React.FC = () => {
     <section
       id="approach"
       aria-labelledby="approach-heading"
-      className="w-full bg-canvas text-ivory section-pad border-t border-line-subtle scroll-mt-16"
+      className="atmo-section atmo-bg-d atmo-grain w-full text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-x-clip"
     >
       <div className="editorial-container">
         <SectionHeader

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Expand, Images, Play } from 'lucide-react';
 import { WORK_ASSETS } from '../../data/site';
-import { EDITORIAL_EASE, HairlineRule, Reveal } from '../Reveal';
+import { EDITORIAL_EASE, Reveal } from '../Reveal';
 import type { LightboxItem, VideoItem } from './MediaModals';
 
 interface CandlesAndWicksCaseProps {
@@ -483,8 +483,6 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
           </figure>
         </Reveal>
       </div>
-
-      <HairlineRule className="mt-16 md:mt-24" />
     </article>
   );
 };

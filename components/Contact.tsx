@@ -74,7 +74,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="w-full bg-canvas text-ivory section-pad border-t border-line-subtle scroll-mt-16"
+      className="atmo-section atmo-bg-f atmo-grain w-full text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-hidden"
     >
       <div className="editorial-container">
         <SectionHeader

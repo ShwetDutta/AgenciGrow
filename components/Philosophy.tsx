@@ -1,97 +1,132 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { BRAND } from '../data/site';
 import SectionHeader from './SectionHeader';
 import { Reveal } from './Reveal';
+import InfiniteSpiral, { type SpiralItem } from './InfiniteSpiral';
 
-const SYSTEM_NODES = [
+const PHILOSOPHY_CARDS = [
   {
-    index: '01',
-    title: 'Strategy',
-    caption: 'Direction, positioning and market understanding.',
+    id: 'strategy-1',
+    indexLabel: '01',
+    label: 'Strategy',
+    src: '/assets/philosophy/strategy.webp',
+    alt: 'Strategy — chess pieces representing clear positioning and market direction',
   },
   {
-    index: '02',
-    title: 'Creativity',
-    caption: 'Identity, communication and content.',
+    id: 'creativity-1',
+    indexLabel: '02',
+    label: 'Creativity',
+    src: '/assets/philosophy/creativity.webp',
+    alt: 'Creativity — tactile books and manuscripts representing craft and communication',
   },
   {
-    index: '03',
-    title: 'Technology',
-    caption: 'Websites, digital experiences and integrations.',
+    id: 'technology-1',
+    indexLabel: '03',
+    label: 'Technology',
+    src: '/assets/philosophy/technology.webp',
+    alt: 'Technology — monochrome kinetic monitor sculpture representing digital infrastructure',
   },
   {
-    index: '04',
-    title: 'Growth',
-    caption: 'Acquisition, optimisation and measurement.',
+    id: 'growth-1',
+    indexLabel: '04',
+    label: 'Growth',
+    src: '/assets/philosophy/growth.webp',
+    alt: 'Growth — monochrome light beam and hand representing reach and momentum',
   },
 ] as const;
+
+// Repeat once so the 7-card helix forms a full, continuous infinite loop
+const SPIRAL_ITEMS: SpiralItem[] = [
+  ...PHILOSOPHY_CARDS,
+  ...PHILOSOPHY_CARDS.map((card, i) => ({
+    ...card,
+    id: `${card.label.toLowerCase()}-repeat-${i}`,
+  })),
+];
 
 const Philosophy: React.FC = () => {
   return (
     <section
       id="philosophy"
       aria-labelledby="philosophy-heading"
-      className="w-full bg-canvas text-ivory section-pad-connect-top"
+      className="atmo-section atmo-bg-a atmo-grain w-full text-ivory py-10 md:py-12 lg:py-14 overflow-hidden scroll-mt-[56px] lg:scroll-mt-[60px]"
     >
-      <div className="editorial-container">
+      <div className="relative z-10 editorial-container">
         <SectionHeader
           index="01"
           label="Philosophy"
           meta="Connected Systems"
+          className="mb-6 lg:mb-8"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <Reveal className="lg:col-span-7">
-            <h2
-              id="philosophy-heading"
-              className="font-serif font-normal text-ivory text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.04] tracking-[-0.02em]"
-            >
-              Growth rarely comes from isolated activities.{' '}
-              <em className="italic text-secondary">It comes from alignment.</em>
-            </h2>
-          </Reveal>
+        {/* Full-Space Asymmetric Split: All Copy Left | InfiniteSpiral Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left Half: Headline + Belief + Supporting Copy + Pillar Index */}
+          <div className="lg:col-span-6 space-y-6 lg:space-y-7 py-2">
+            <Reveal>
+              <h2
+                id="philosophy-heading"
+                className="font-sans font-semibold text-ivory text-[clamp(1.85rem,3.05vw,2.8rem)] leading-[1.08] tracking-[-0.032em]"
+              >
+                <span className="block lg:whitespace-nowrap">Growth rarely comes from</span>
+                <span className="block text-[#8A8882]">isolated activities.</span>
+                <span className="block lg:whitespace-nowrap mt-0.5">
+                  It comes from{' '}
+                  <em className="font-serif italic font-normal text-ivory text-[1.14em] tracking-[-0.015em]">
+                    alignment.
+                  </em>
+                </span>
+              </h2>
+            </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9 space-y-4 pt-1">
-            <p className="font-sans text-[15px] md:text-[16px] leading-[1.6] text-ivory">
-              {BRAND.coreBelief}
-            </p>
-            <p className="font-sans text-[14px] md:text-[15px] leading-[1.65] text-secondary">
-              A campaign without positioning wastes attention. Identity without
-              functional infrastructure leaks opportunity. Each discipline needs
-              to reinforce the next.
-            </p>
-          </Reveal>
-        </div>
+            <Reveal delay={0.08} className="space-y-3.5 max-w-[46ch]">
+              <p className="font-sans font-medium text-[15px] md:text-[16px] leading-[1.58] text-ivory">
+                {BRAND.coreBelief}
+              </p>
+              <p className="font-sans text-[14px] md:text-[14.5px] leading-[1.68] text-secondary/80">
+                A campaign without positioning wastes attention. Identity without
+                functional infrastructure leaks opportunity. Each discipline needs
+                to reinforce the next.
+              </p>
+            </Reveal>
 
-        <div className="mt-12 md:mt-16 pt-8 border-t border-line-subtle">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-            {SYSTEM_NODES.map((node, idx) => (
-              <Reveal key={node.index} delay={idx * 0.05} className="flex flex-col">
-                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-line">
-                  <span className="font-sans text-[11px] font-medium tracking-[0.12em] text-muted tabular-nums">
-                    {node.index}
-                  </span>
-                  {idx < SYSTEM_NODES.length - 1 ? (
-                    <ArrowRight
-                      className="w-3.5 h-3.5 text-accent hidden lg:block stroke-[1.5]"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <span className="eyebrow text-[9px] text-accent hidden lg:inline">
-                      Loop ↺
+            <Reveal delay={0.14} className="pt-5 border-t border-ivory/[0.10] max-w-[46ch]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-secondary">
+                {PHILOSOPHY_CARDS.map((card, i) => (
+                  <React.Fragment key={card.id}>
+                    <span className="inline-flex items-baseline gap-1.5">
+                      <span className="font-mono text-[10px] text-ivory/45">{card.indexLabel}</span>
+                      <span className="text-ivory/90">{card.label}</span>
                     </span>
-                  )}
-                </div>
-                <h3 className="font-serif text-[1.9rem] leading-[1.05] text-ivory mb-2.5">
-                  {node.title}
-                </h3>
-                <p className="font-sans text-[14px] leading-[1.6] text-secondary max-w-[28ch]">
-                  {node.caption}
-                </p>
-              </Reveal>
-            ))}
+                    {i < PHILOSOPHY_CARDS.length - 1 && (
+                      <span className="text-ivory/25" aria-hidden="true">→</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </Reveal>
           </div>
+
+          {/* Right Half: Full-Height React Bits InfiniteSpiral */}
+          <Reveal delay={0.1} className="lg:col-span-6 w-full h-[420px] sm:h-[490px] lg:h-[560px] relative">
+            <InfiniteSpiral
+              items={SPIRAL_ITEMS}
+              animationMode="all"
+              speed={0.55}
+              radius={175}
+              cardWidth={192}
+              cardHeight={172}
+              verticalSpacing={86}
+              perspective={1000}
+              cardRadius={10}
+              centerScale={1.2}
+              edgeBlur={5}
+              edgeFade={0.3}
+              cardsPerTurn={7}
+              pauseOnHover
+              rotation={-2}
+            />
+          </Reveal>
         </div>
       </div>
     </section>

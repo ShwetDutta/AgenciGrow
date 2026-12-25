@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Expand } from 'lucide-react';
 import { WORK_ASSETS } from '../../data/site';
-import { HairlineRule, Reveal } from '../Reveal';
+import { Reveal } from '../Reveal';
 import type { LightboxItem } from './MediaModals';
 
 interface ExpertSpannersCaseProps {
@@ -228,8 +228,6 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
           </figure>
         </Reveal>
       </div>
-
-      <HairlineRule className="mt-16 md:mt-24" />
     </article>
   );
 };
