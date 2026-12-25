@@ -1,20 +1,22 @@
-import React from 'react';
-import { ArrowUpRight, Expand, Play } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Expand, Images, Layers } from 'lucide-react';
 import { WORK_ASSETS } from '../../data/site';
-import { Reveal } from '../Reveal';
-import type { LightboxItem, VideoItem } from './MediaModals';
+import { EDITORIAL_EASE, Reveal } from '../Reveal';
+import type { LightboxItem } from './MediaModals';
 
 interface MuscleLegacyCaseProps {
   onOpenLightbox: (item: LightboxItem) => void;
-  onOpenVideo: (video: VideoItem) => void;
+  onOpenCarousel: (startIndex?: number) => void;
 }
 
 const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
   onOpenLightbox,
-  onOpenVideo,
+  onOpenCarousel,
 }) => {
   const assets = WORK_ASSETS.muscleLegacy;
-  const [post1, post2, post3, post4, post5] = assets.posts;
+  const coverPost = assets.posts[0];
+  const [archiveHovered, setArchiveHovered] = useState(false);
 
   return (
     <article
@@ -34,7 +36,7 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 md:mb-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 md:mb-14">
         <Reveal className="lg:col-span-6">
           <h3 className="font-serif font-normal text-ivory text-[clamp(2.5rem,5.2vw,4.25rem)] leading-[1.0] tracking-[-0.02em]">
             Muscle Legacy
@@ -91,9 +93,151 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
         </Reveal>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-10 md:mb-14">
-        <Reveal className="lg:col-span-8">
-          <figure className="group">
+      {/* Interactive Content Archive Hub (mirroring Candles & Wicks) */}
+      <Reveal className="mb-12 md:mb-16">
+        <div
+          className="relative bg-surface text-ivory rounded-[4px] border border-line p-6 sm:p-10 lg:p-12 overflow-hidden dark-surface"
+          onMouseEnter={() => setArchiveHovered(true)}
+          onMouseLeave={() => setArchiveHovered(false)}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-line">
+            <div>
+              <span className="eyebrow text-metallic block mb-1.5">
+                Content Archive
+              </span>
+              <p className="font-sans text-[13px] sm:text-[14px] text-secondary">
+                <span className="hidden lg:inline">
+                  Hover to fan out the reels or click the center post to browse all {assets.posts.length} posts.
+                </span>
+                <span className="lg:hidden">
+                  Tap the cover post to browse all {assets.posts.length} archive posts.
+                </span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenCarousel(0)}
+              className="inline-flex items-center gap-2 bg-ivory text-canvas px-4 py-2.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-secondary transition-colors cursor-pointer min-h-[40px]"
+            >
+              <Images className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>View {assets.posts.length}-Post Carousel</span>
+            </button>
+          </div>
+
+          <div className="relative flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-6 min-h-[420px] lg:min-h-[540px] py-2">
+            {/* Left Silent Auto-Playing Video */}
+            <motion.div
+              animate={
+                archiveHovered
+                  ? { opacity: 1, x: 0, rotate: -3, scale: 1 }
+                  : { opacity: 0.72, x: 26, rotate: -1.5, scale: 0.94 }
+              }
+              transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+              className="hidden lg:block w-[235px] xl:w-[265px] shrink-0 bg-black border border-line rounded-[2px] overflow-hidden shadow-2xl z-10"
+            >
+              <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
+                <video
+                  src={assets.videos[0].src}
+                  poster={assets.videos[0].poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+            </motion.div>
+
+            {/* Center Post 01 Cover — Click to open 5-post FlexCarousel modal */}
+            <div className="relative z-20 w-full max-w-[290px] sm:max-w-[310px] shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenCarousel(0)}
+                className="group relative w-full block aspect-[9/16] max-h-[520px] rounded-[4px] overflow-hidden border border-line bg-black shadow-[0_24px_64px_rgba(0,0,0,0.65)] hover:border-ivory/50 transition-colors cursor-pointer text-left"
+                aria-label={`Open ${assets.posts.length}-post Muscle Legacy carousel viewer`}
+              >
+                <img
+                  src={coverPost.src}
+                  alt={coverPost.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover block transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.03]"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(23,23,22,0.5) 0%, rgba(23,23,22,0) 26%, rgba(23,23,22,0) 70%, rgba(23,23,22,0.82) 100%)',
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="absolute top-3 left-3 bg-canvas/85 backdrop-blur-sm border border-line text-ivory px-2.5 py-1 rounded-[2px] eyebrow text-[9px] tabular-nums">
+                  01 / 0{assets.posts.length}
+                </span>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-ivory">
+                  <span className="eyebrow text-[10px]">
+                    Open Flex Carousel
+                  </span>
+                  <Layers className="w-3.5 h-3.5 opacity-90" aria-hidden="true" />
+                </div>
+              </button>
+            </div>
+
+            {/* Right Silent Auto-Playing Video */}
+            <motion.div
+              animate={
+                archiveHovered
+                  ? { opacity: 1, x: 0, rotate: 3, scale: 1 }
+                  : { opacity: 0.72, x: -26, rotate: 1.5, scale: 0.94 }
+              }
+              transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+              className="hidden lg:block w-[235px] xl:w-[265px] shrink-0 bg-black border border-line rounded-[2px] overflow-hidden shadow-2xl z-10"
+            >
+              <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
+                <video
+                  src={assets.videos[1].src}
+                  poster={assets.videos[1].poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Mobile: both silent videos side-by-side beneath center cover */}
+          <div className="lg:hidden mt-8 pt-6 border-t border-line grid grid-cols-2 gap-3">
+            {assets.videos.map((vid) => (
+              <div
+                key={vid.src}
+                className="relative aspect-[9/16] bg-black border border-line rounded-[2px] overflow-hidden"
+              >
+                <video
+                  src={vid.src}
+                  poster={vid.poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Desktop + Mobile Website Pair — 100% uncropped & flush top-to-bottom */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.119fr)_minmax(0,0.518fr)] gap-6 lg:gap-8 lg:items-stretch">
+        <Reveal className="flex flex-col">
+          <figure className="group flex flex-col flex-1">
             <button
               type="button"
               onClick={() =>
@@ -104,10 +248,10 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
                   caption: 'Desktop website homepage concept and layout.',
                 })
               }
-              className="w-full text-left block bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
+              className="w-full flex-1 flex flex-col text-left bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
               aria-label="Enlarge Muscle Legacy desktop website screenshot"
             >
-              <div className="h-7 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
+              <div className="h-7 shrink-0 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="w-2 h-2 rounded-full bg-line" />
                   <span className="w-2 h-2 rounded-full bg-line" />
@@ -135,8 +279,8 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
           </figure>
         </Reveal>
 
-        <Reveal delay={0.08} className="lg:col-span-4">
-          <figure className="group max-w-[290px] sm:max-w-[300px] lg:max-w-none mx-auto">
+        <Reveal delay={0.06} className="flex flex-col">
+          <figure className="group flex flex-col flex-1 max-w-[280px] lg:max-w-none mx-auto w-full">
             <button
               type="button"
               onClick={() =>
@@ -147,176 +291,28 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
                   caption: 'Mobile responsive website view.',
                 })
               }
-              className="w-full text-left block bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
+              className="w-full flex-1 flex flex-col text-left bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
               aria-label="Enlarge Muscle Legacy mobile website screenshot"
             >
-              <div className="h-6 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
-                <span className="eyebrow text-[9px] text-muted">Mobile View</span>
-                <span className="w-8 h-1 rounded-full bg-line" aria-hidden="true" />
+              <div className="h-7 shrink-0 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
+                <span className="eyebrow text-[9px] text-muted">Mobile</span>
+                <span className="w-6 h-1 rounded-full bg-line" aria-hidden="true" />
               </div>
-              <div className="relative aspect-[829/1600] max-h-[480px] w-full overflow-hidden bg-canvas">
+              <div className="relative bg-canvas overflow-hidden">
                 <img
                   src={assets.mobile}
                   alt="Muscle Legacy mobile website view"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
+                  className="w-full h-auto block transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
                 />
               </div>
             </button>
             <figcaption className="mt-2.5 flex items-center justify-between text-[12px] text-muted">
-              <span>Mobile website</span>
-              <span>Responsive UI</span>
+              <span>Mobile</span>
+              <span>Responsive</span>
             </figcaption>
           </figure>
         </Reveal>
-      </div>
-
-      <Reveal className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
-          <span className="eyebrow text-secondary">
-            Original Content Archive — 5 Posts &amp; 2 Videos
-          </span>
-          <span className="font-sans text-[12px] text-muted">
-            Select any piece to inspect full size
-          </span>
-        </div>
-      </Reveal>
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 items-start">
-        <div className="md:col-span-8 flex flex-col gap-5 lg:gap-6">
-          <Reveal>
-            <figure className="group">
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenLightbox({
-                    src: post3.src,
-                    alt: post3.alt,
-                    tag: 'Muscle Legacy · Original Post',
-                    caption: post3.label,
-                  })
-                }
-                className="w-full block border border-line rounded-[2px] overflow-hidden bg-canvas cursor-zoom-in"
-              >
-                <div className="aspect-[16/9] w-full overflow-hidden">
-                  <img
-                    src={post3.src}
-                    alt={post3.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
-                  />
-                </div>
-              </button>
-              <figcaption className="mt-2 text-[11px] text-muted">
-                {post3.label}
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {[post2, post4, post5].map((post, idx) => (
-              <Reveal key={post.src} delay={idx * 0.06}>
-                <figure className="group">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox({
-                        src: post.src,
-                        alt: post.alt,
-                        tag: 'Muscle Legacy · Original Post',
-                        caption: post.label,
-                      })
-                    }
-                    className="w-full block border border-line rounded-[2px] overflow-hidden bg-canvas cursor-zoom-in"
-                  >
-                    <div className="aspect-[4/5] w-full overflow-hidden">
-                      <img
-                        src={post.src}
-                        alt={post.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </button>
-                  <figcaption className="mt-2 text-[11px] text-muted">
-                    {post.label}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <Reveal delay={0.1} className="md:col-span-4">
-          <figure className="group">
-            <button
-              type="button"
-              onClick={() =>
-                onOpenLightbox({
-                  src: post1.src,
-                  alt: post1.alt,
-                  tag: 'Muscle Legacy · Original Post',
-                  caption: post1.label,
-                })
-              }
-              className="w-full block border border-line rounded-[2px] overflow-hidden bg-canvas cursor-zoom-in"
-            >
-              <div className="aspect-[9/16] max-h-[580px] w-full overflow-hidden">
-                <img
-                  src={post1.src}
-                  alt={post1.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
-                />
-              </div>
-            </button>
-            <figcaption className="mt-2 text-[11px] text-muted">
-              {post1.label}
-            </figcaption>
-          </figure>
-        </Reveal>
-      </div>
-
-      <div className="mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
-        {assets.videos.map((vid, idx) => (
-          <Reveal key={vid.src} delay={idx * 0.08}>
-            <button
-              type="button"
-              onClick={() => onOpenVideo(vid)}
-              className="group w-full text-left flex items-center gap-4 sm:gap-5 p-4 bg-surface border border-line rounded-[2px] hover:border-ivory/50 transition-colors cursor-pointer"
-              aria-label={`Play ${vid.title}`}
-            >
-              <div className="relative w-20 sm:w-24 aspect-[9/16] max-h-[120px] shrink-0 overflow-hidden rounded-[2px] bg-black border border-line">
-                <img
-                  src={vid.poster}
-                  alt={`${vid.title} poster frame`}
-                  loading="lazy"
-                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                  <span className="w-8 h-8 rounded-full bg-ivory text-canvas flex items-center justify-center shadow">
-                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" aria-hidden="true" />
-                  </span>
-                </span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <span className="eyebrow text-muted block mb-1.5">
-                  Video Asset 0{idx + 1}
-                </span>
-                <p className="font-serif text-[1.45rem] sm:text-[1.65rem] leading-tight text-ivory">
-                  {vid.title}
-                </p>
-                <p className="font-sans text-[12px] sm:text-[13px] text-secondary mt-1">
-                  {vid.subtitle}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-ivory mt-3 group-hover:translate-x-0.5 transition-transform">
-                  <span>Play reel</span>
-                  <Play className="w-3 h-3 fill-current" aria-hidden="true" />
-                </span>
-              </div>
-            </button>
-          </Reveal>
-        ))}
       </div>
     </article>
   );

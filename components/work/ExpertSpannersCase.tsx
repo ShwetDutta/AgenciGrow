@@ -213,7 +213,7 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
                   src={assets.mobile}
                   alt="Expert Spanners mobile website layout with prominent Book a Service button"
                   loading="lazy"
-                  className="w-full h-full lg:absolute lg:inset-0 object-cover object-top transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
+                  className="w-full h-full lg:absolute lg:inset-0 object-contain object-top bg-canvas transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
                 />
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-canvas/85 text-ivory px-2.5 py-1.5 rounded-[2px] text-[10px] uppercase tracking-[0.1em] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   <Expand className="w-3 h-3" aria-hidden="true" />

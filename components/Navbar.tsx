@@ -8,7 +8,7 @@ interface NavbarProps {
   onOpenBooking: () => void;
 }
 
-const SCROLL_THRESHOLD = 36;
+const SCROLL_THRESHOLD = 16;
 
 const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -74,7 +74,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         />
 
         <div className="editorial-container h-[52px] md:h-[56px] lg:h-[60px] flex items-center justify-between gap-5">
-          {/* Official Light Wordmark (for dark architectural canvas) */}
+          {/* Official Light Wordmark — hidden at top, fades in immediately on scroll */}
           <a
             href="#top"
             onClick={(e) => {
@@ -82,8 +82,14 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               setMobileOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center shrink-0 py-1"
+            className={`inline-flex items-center shrink-0 py-1 transition-[opacity,transform] duration-[280ms] ease-editorial ${
+              scrolled
+                ? 'opacity-100 translate-y-0 pointer-events-auto'
+                : 'opacity-0 -translate-y-1 pointer-events-none'
+            }`}
             aria-label="AgenciGrow home"
+            aria-hidden={!scrolled}
+            tabIndex={scrolled ? 0 : -1}
           >
             <img
               src={BRAND.logos.wordmarkForDark}

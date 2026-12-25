@@ -33,7 +33,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
     onOpenVideo({
       src: assets.video,
       poster: assets.videoPoster,
-      title: 'Candles & Wicks — Video Asset',
+      title: 'Candles & Wicks',
       subtitle: 'Educational short-form content (52s · 16:9)',
     });
 
@@ -111,7 +111,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   Hover the profile or select an asset below to inspect the carousel and video.
                 </span>
                 <span className="lg:hidden">
-                  Tap below to browse the 7-slide carousel and watch the video asset.
+                  Tap below to browse the 7-slide carousel and video.
                 </span>
               </p>
             </div>
@@ -119,7 +119,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCarousel(0)}
-                className="inline-flex items-center gap-2 bg-ivory text-ivory px-4 py-2.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-secondary transition-colors cursor-pointer min-h-[40px]"
+                className="inline-flex items-center gap-2 bg-ivory text-canvas px-4 py-2.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-secondary transition-colors cursor-pointer min-h-[40px]"
               >
                 <Images className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>View 7-Slide Carousel</span>
@@ -206,25 +206,20 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
               <button
                 type="button"
                 onClick={openReel}
-                className="w-full text-left bg-surface-tertiary border border-line rounded-[2px] overflow-hidden shadow-2xl hover:border-ivory/50 transition-colors cursor-pointer group"
-                aria-label="Play Candles and Wicks video asset"
+                className="w-full text-left bg-black border border-line rounded-[2px] overflow-hidden shadow-2xl hover:border-ivory/50 transition-colors cursor-pointer group"
+                aria-label="Open Candles and Wicks video with sound"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
-                  <img
-                    src={assets.videoPoster}
-                    alt="Candles & Wicks video preview frame"
-                    loading="lazy"
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-[1.03] transition-transform duration-500"
+                  <video
+                    src={assets.video}
+                    poster={assets.videoPoster}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover block group-hover:scale-[1.02] transition-transform duration-500"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                    <span className="w-11 h-11 rounded-full bg-ivory text-ivory flex items-center justify-center shadow-lg">
-                      <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
-                    </span>
-                  </span>
-                </div>
-                <div className="p-3 flex items-center justify-between border-t border-line">
-                  <span className="font-sans text-[12px] text-ivory">Watch Video Asset</span>
-                  <span className="text-[10px] text-metallic tabular-nums">0:52</span>
                 </div>
               </button>
 
@@ -282,22 +277,21 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
             <button
               type="button"
               onClick={openReel}
-              className="text-left bg-surface-tertiary border border-line rounded-[2px] overflow-hidden cursor-pointer"
+              className="text-left bg-black border border-line rounded-[2px] overflow-hidden cursor-pointer"
+              aria-label="Open Candles and Wicks video with sound"
             >
               <div className="relative aspect-[4/5] bg-black">
-                <img
-                  src={assets.videoPoster}
-                  alt="Video preview frame"
-                  loading="lazy"
-                  className="w-full h-full object-cover opacity-80"
+                <video
+                  src={assets.video}
+                  poster={assets.videoPoster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover block"
                 />
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-9 h-9 rounded-full bg-ivory text-ivory flex items-center justify-center">
-                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" aria-hidden="true" />
-                  </span>
-                </span>
               </div>
-              <span className="block px-2.5 py-2 text-[11px] text-ivory">Video (0:52)</span>
             </button>
 
             <button
@@ -349,9 +343,9 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <Reveal className="lg:col-span-8">
-          <figure className="group">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.263fr)_minmax(0,0.527fr)] gap-6 lg:gap-8 lg:items-stretch mb-6 lg:mb-8">
+        <Reveal className="flex flex-col">
+          <figure className="group flex flex-col flex-1">
             <button
               type="button"
               onClick={() =>
@@ -362,10 +356,10 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   caption: 'Primary landing page built around trading education and systematic discipline.',
                 })
               }
-              className="w-full text-left block bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
+              className="w-full flex-1 flex flex-col text-left bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
               aria-label="Enlarge Candles and Wicks desktop website screenshot"
             >
-              <div className="h-7 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
+              <div className="h-7 shrink-0 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="w-2 h-2 rounded-full bg-line" />
                   <span className="w-2 h-2 rounded-full bg-line" />
@@ -393,8 +387,8 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
           </figure>
         </Reveal>
 
-        <Reveal delay={0.08} className="lg:col-span-4">
-          <figure className="group max-w-[290px] sm:max-w-[300px] lg:max-w-none mx-auto">
+        <Reveal delay={0.08} className="flex flex-col">
+          <figure className="group flex flex-col flex-1 max-w-[280px] lg:max-w-none mx-auto w-full">
             <button
               type="button"
               onClick={() =>
@@ -405,28 +399,31 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   caption: 'Responsive mobile experience for early-access enquiries.',
                 })
               }
-              className="w-full text-left block bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
+              className="w-full flex-1 flex flex-col text-left bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
               aria-label="Enlarge Candles and Wicks mobile website screenshot"
             >
-              <div className="h-6 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
-                <span className="eyebrow text-[9px] text-muted">Mobile View</span>
-                <span className="w-8 h-1 rounded-full bg-line" aria-hidden="true" />
+              <div className="h-7 shrink-0 px-3 bg-surface-tertiary border-b border-line flex items-center justify-between">
+                <span className="eyebrow text-[9px] text-muted">Mobile</span>
+                <span className="w-6 h-1 rounded-full bg-line" aria-hidden="true" />
               </div>
-              <div className="relative aspect-[843/1600] max-h-[480px] w-full overflow-hidden bg-canvas">
+              <div className="relative overflow-hidden bg-canvas">
                 <img
                   src={assets.mobile}
                   alt="Candles & Wicks mobile website layout"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
+                  className="w-full h-auto block transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.02]"
                 />
               </div>
             </button>
             <figcaption className="mt-2.5 flex items-center justify-between text-[12px] text-muted">
-              <span>Mobile experience</span>
-              <span>Responsive UI</span>
+              <span>Mobile</span>
+              <span>Responsive</span>
             </figcaption>
           </figure>
         </Reveal>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
         <Reveal delay={0.06} className="lg:col-span-6">
           <figure className="group">

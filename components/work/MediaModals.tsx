@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { EDITORIAL_EASE } from '../Reveal';
+import FlexCarousel from '../FlexCarousel';
 
 export interface LightboxItem {
   src: string;
@@ -99,6 +100,7 @@ interface CarouselModalProps {
   isOpen: boolean;
   index: number;
   title: string;
+  fit?: 'natural' | 'portrait' | 'square' | 'landscape';
   onIndexChange: (next: number) => void;
   onClose: () => void;
 }
@@ -108,33 +110,37 @@ export const CarouselModal: React.FC<CarouselModalProps> = ({
   isOpen,
   index,
   title,
+  fit = 'portrait',
   onIndexChange,
   onClose,
 }) => {
-  const total = slides.length;
-  const goPrev = () => onIndexChange((index - 1 + total) % total);
-  const goNext = () => onIndexChange((index + 1) % total);
+  const flexItems = useMemo(
+    () =>
+      slides.map((slide, i) => ({
+        src: slide.src,
+        alt: slide.caption,
+        title: slide.caption,
+        subtitle: `Slide ${String(i + 1).padStart(2, '0')} of ${String(slides.length).padStart(2, '0')}`,
+      })),
+    [slides]
+  );
 
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') goPrev();
-      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'Escape' && !e.defaultPrevented) onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
-  });
-
-  const active = slides[index] ?? slides[0];
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
-      {isOpen && active && (
+      {isOpen && slides.length > 0 && (
         <motion.div
           role="dialog"
           aria-modal="true"
@@ -142,113 +148,51 @@ export const CarouselModal: React.FC<CarouselModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-          onClick={onClose}
-          className="fixed inset-0 z-[120] bg-canvas/95 backdrop-blur-sm flex flex-col p-4 sm:p-6 lg:p-8 dark-surface"
+          transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+          className="fixed inset-0 z-[120] bg-canvas/95 backdrop-blur-md flex flex-col p-4 sm:p-6 lg:p-8 dark-surface"
         >
           {/* Header */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex items-center justify-between gap-4 pb-4 border-b border-line shrink-0"
-          >
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-line shrink-0">
             <div>
               <span className="eyebrow text-metallic block mb-1">{title}</span>
-              <div className="flex items-baseline gap-3">
-                <span className="font-serif text-xl sm:text-2xl text-ivory tabular-nums">
-                  {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                </span>
-                <span className="hidden sm:inline font-sans text-[13px] text-secondary">
-                  {active.caption}
-                </span>
-              </div>
+              <span className="font-serif text-xl sm:text-2xl text-ivory tabular-nums">
+                {String(index + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+              </span>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[2px] border border-line text-ivory hover:bg-white/10 transition-colors cursor-pointer"
+              className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-[2px] border border-line text-ivory hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Close carousel viewer"
             >
               <X className="w-5 h-5 stroke-[1.5]" />
             </button>
           </div>
 
-          {/* Stage */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex-1 min-h-0 flex items-center justify-center py-5"
-          >
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous slide"
-              className="absolute left-0 sm:left-2 z-10 w-11 h-11 inline-flex items-center justify-center rounded-[2px] bg-canvas/85 border border-line text-ivory hover:bg-white hover:text-canvas transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5 stroke-[1.5]" />
-            </button>
-
-            <div className="w-full h-full flex items-center justify-center px-14 sm:px-16">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={active.src}
-                  src={active.src}
-                  alt={active.caption}
-                  initial={{ opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                  drag="x"
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.18}
-                  onDragEnd={(_, info) => {
-                    if (info.offset.x < -60) goNext();
-                    else if (info.offset.x > 60) goPrev();
-                  }}
-                  className="max-w-full max-h-full object-contain rounded-[2px] border border-line cursor-grab active:cursor-grabbing select-none"
-                />
-              </AnimatePresence>
-            </div>
-
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next slide"
-              className="absolute right-0 sm:right-2 z-10 w-11 h-11 inline-flex items-center justify-center rounded-[2px] bg-canvas/85 border border-line text-ivory hover:bg-white hover:text-canvas transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5 stroke-[1.5]" />
-            </button>
+          {/* React Bits WebGL2 FlexCarousel Stage */}
+          <div className="relative flex-1 min-h-[380px] w-full my-2 overflow-hidden">
+            <FlexCarousel
+              items={flexItems}
+              preset="liquid"
+              intro="rise"
+              fit={fit}
+              cardHeight={0.62}
+              gap={16}
+              radius={4}
+              dispersion={0.22}
+              squeeze={0.2}
+              loop={false}
+              focusOnClick
+              captions
+              captureWheel
+              onChange={(nextIdx) => onIndexChange(nextIdx)}
+            />
           </div>
 
-          {/* Caption mobile + Thumbnail strip */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="shrink-0 pt-3 border-t border-line flex flex-col items-center gap-3"
-          >
-            <p className="sm:hidden font-sans text-[12px] text-secondary text-center">
-              {active.caption}
-            </p>
-            <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
-              {slides.map((slide, i) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  onClick={() => onIndexChange(i)}
-                  aria-label={`View slide ${i + 1}`}
-                  aria-current={i === index ? 'true' : undefined}
-                  className={`relative w-12 h-[60px] sm:w-14 sm:h-[70px] shrink-0 overflow-hidden rounded-[2px] border transition-all cursor-pointer ${
-                    i === index
-                      ? 'border-ivory opacity-100'
-                      : 'border-line opacity-45 hover:opacity-80'
-                  }`}
-                >
-                  <img
-                    src={slide.src}
-                    alt=""
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </button>
-              ))}
-            </div>
+          {/* Subtle Interaction Hint */}
+          <div className="shrink-0 pt-3 border-t border-line-subtle flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+            <span>Drag, scroll, or use arrow keys to browse</span>
+            <span className="hidden sm:inline">Click centered slide to zoom · Esc to close</span>
           </div>
         </motion.div>
       )}

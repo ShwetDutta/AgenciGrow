@@ -9,6 +9,7 @@ import {
   CarouselModal,
   LightboxModal,
   VideoModal,
+  type CarouselSlide,
   type LightboxItem,
   type VideoItem,
 } from './work/MediaModals';
@@ -16,19 +17,39 @@ import {
 const SelectedWork: React.FC = () => {
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
   const [videoItem, setVideoItem] = useState<VideoItem | null>(null);
-  const [carouselOpen, setCarouselOpen] = useState(false);
-  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [activeCarousel, setActiveCarousel] = useState<{
+    slides: readonly CarouselSlide[];
+    title: string;
+    fit: 'natural' | 'portrait' | 'square' | 'landscape';
+    index: number;
+  } | null>(null);
 
-  const openCarousel = (startIndex = 0) => {
-    setCarouselIndex(startIndex);
-    setCarouselOpen(true);
+  const openCandlesCarousel = (startIndex = 0) => {
+    setActiveCarousel({
+      slides: WORK_ASSETS.candlesAndWicks.carousel,
+      title: 'Candles & Wicks — Carousel',
+      fit: 'portrait',
+      index: startIndex,
+    });
+  };
+
+  const openMuscleCarousel = (startIndex = 0) => {
+    setActiveCarousel({
+      slides: WORK_ASSETS.muscleLegacy.posts.map((post) => ({
+        src: post.src,
+        caption: post.label,
+      })),
+      title: 'Muscle Legacy — Content Archive',
+      fit: 'natural',
+      index: startIndex,
+    });
   };
 
   return (
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="w-full bg-canvas text-ivory section-pad border-t border-line-subtle scroll-mt-16"
+      className="w-full bg-canvas text-ivory section-pad border-t border-line-subtle scroll-mt-16 overflow-x-clip"
     >
       <div className="editorial-container">
         <SectionHeader
@@ -58,12 +79,12 @@ const SelectedWork: React.FC = () => {
         <ExpertSpannersCase onOpenLightbox={setLightboxItem} />
         <CandlesAndWicksCase
           onOpenLightbox={setLightboxItem}
-          onOpenCarousel={openCarousel}
+          onOpenCarousel={openCandlesCarousel}
           onOpenVideo={setVideoItem}
         />
         <MuscleLegacyCase
           onOpenLightbox={setLightboxItem}
-          onOpenVideo={setVideoItem}
+          onOpenCarousel={openMuscleCarousel}
         />
       </div>
 
@@ -72,12 +93,15 @@ const SelectedWork: React.FC = () => {
         onClose={() => setLightboxItem(null)}
       />
       <CarouselModal
-        slides={WORK_ASSETS.candlesAndWicks.carousel}
-        isOpen={carouselOpen}
-        index={carouselIndex}
-        title="Candles & Wicks — Carousel"
-        onIndexChange={setCarouselIndex}
-        onClose={() => setCarouselOpen(false)}
+        slides={activeCarousel?.slides ?? []}
+        isOpen={Boolean(activeCarousel)}
+        index={activeCarousel?.index ?? 0}
+        title={activeCarousel?.title ?? ''}
+        fit={activeCarousel?.fit ?? 'portrait'}
+        onIndexChange={(next) =>
+          setActiveCarousel((prev) => (prev ? { ...prev, index: next } : null))
+        }
+        onClose={() => setActiveCarousel(null)}
       />
       <VideoModal
         video={videoItem}

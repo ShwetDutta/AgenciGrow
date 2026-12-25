@@ -3,12 +3,15 @@ import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../data/site';
 import CircularCarousel, { type CircularCarouselItem } from './CircularCarousel';
+import MaskedHeading, { MaskedLogo } from './MaskedHeading';
 
 interface HeroProps {
   onOpenBooking: () => void;
 }
 
 const HERO_BG_SRC = '/assets/Monochrome%20Misty%20S-Wave%20Abstract.webp';
+const HERO_MASK_VIDEO_SRC = '/assets/pinterest-video.mp4';
+const HERO_MASK_POSTER_SRC = '/assets/pinterest-video-poster.webp';
 
 const HERO_CAROUSEL_ITEMS: CircularCarouselItem[] = [
   {
@@ -82,36 +85,35 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             0.12
           )
           .from(
-            '[data-hero-line]',
+            '[data-hero-logo]',
             {
-              y: 20,
+              y: 12,
               opacity: 0,
-              duration: 0.85,
-              stagger: 0.08,
+              duration: 0.7,
               clearProps: 'transform,opacity',
             },
-            0.22
+            0.16
           )
           .from(
             '[data-hero-rule]',
             {
               scaleX: 0,
               transformOrigin: 'left center',
-              duration: 0.85,
+              duration: 0.65,
               clearProps: 'transform',
             },
-            0.44
+            0.28
           )
           .from(
             '[data-hero-footer]',
             {
               y: 10,
               opacity: 0,
-              duration: 0.6,
-              stagger: 0.06,
+              duration: 0.5,
+              stagger: 0.05,
               clearProps: 'transform,opacity',
             },
-            0.52
+            0.34
           );
       }, section);
 
@@ -171,35 +173,63 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
       {/* Layered Editorial Content */}
       <div className="relative z-10 editorial-container flex-1 min-h-0 flex flex-col justify-between pt-[80px] md:pt-[88px] lg:pt-[92px] pb-10 md:pb-12 lg:pb-14 gap-6 lg:gap-5">
-        {/* Top Identifier + Single Official Light Standalone Brand Mark */}
+        {/* Top Identifier (standalone mark removed — now in primary logo above headline) */}
         <div
           data-hero-label
-          className="inline-flex items-center gap-2.5 self-start shrink-0"
+          className="inline-flex items-center self-start shrink-0"
         >
-          <img
-            src={BRAND.logos.markForDark}
-            alt="AgenciGrow brand mark"
-            className="w-[17px] h-[17px] md:w-[18px] md:h-[18px] object-contain shrink-0 transition-transform duration-300 ease-editorial hover:translate-x-[1.5px] hover:-translate-y-[1.5px]"
-          />
-          <span className="eyebrow text-ivory/90 leading-none translate-y-[0.5px]">
+          <span className="eyebrow text-ivory/90 leading-none">
             Independent Digital Growth Agency
           </span>
         </div>
 
-        {/* Main Center Row: Left Editorial Headline + Right 3D Circular Carousel */}
+        {/* Main Center Row: Left Primary Logo + Masked Headline + Right 3D Circular Carousel */}
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center py-2">
-          <div className="lg:col-span-6">
-            <h1 className="font-serif font-normal text-ivory text-[clamp(2.85rem,11.6vw,4rem)] md:text-[clamp(3.8rem,6.5vw,4.9rem)] lg:text-[clamp(3.55rem,min(5.2vw,9.4vh),5.2rem)] leading-[1.06] tracking-[-0.02em] max-w-[13ch]">
-              <span data-hero-line className="block">
-                We build the
-              </span>
-              <span data-hero-line className="block">
-                systems behind
-              </span>
-              <span data-hero-line className="block">
-                <em className="italic font-normal">business growth.</em>
-              </span>
-            </h1>
+          <div className="lg:col-span-6 flex flex-col items-start gap-5 md:gap-6">
+            <div data-hero-logo className="w-[215px] sm:w-[255px] md:w-[275px] lg:w-[295px]">
+              <MaskedLogo
+                logoSrc={BRAND.logos.primaryForDark}
+                alt="AgenciGrow"
+                videoSrc={HERO_MASK_VIDEO_SRC}
+                poster={HERO_MASK_POSTER_SRC}
+                fillScale={1.34}
+                parallax={26}
+                drift={16}
+                hoverZoom={0.08}
+                baseFill="#96938C"
+                blendMode="screen"
+              />
+            </div>
+
+            <MaskedHeading
+              tag="h1"
+              text="We build the systems behind business growth."
+              mediaType="video"
+              src={HERO_MASK_VIDEO_SRC}
+              poster={HERO_MASK_POSTER_SRC}
+              align="left"
+              weight={700}
+              tracking={-0.035}
+              lineHeight={1.06}
+              textScale={0.1}
+              minFontSize={31}
+              maxFontSize={66}
+              fillScale={1.3}
+              parallax={30}
+              drift={18}
+              hoverZoom={0.06}
+              baseFill="#8A8780"
+              blendMode="screen"
+              brightness={1.18}
+              grayscale
+              reveal="fade"
+              duration={0.95}
+              trigger="mount"
+              outline
+              outlineWidth={0.6}
+              outlineColor="rgba(242, 240, 234, 0.24)"
+              className="font-sans text-ivory w-full"
+            />
           </div>
 
           <div className="lg:col-span-6 w-full h-[220px] sm:h-[270px] md:h-[300px] lg:h-[340px] xl:h-[380px] relative">
