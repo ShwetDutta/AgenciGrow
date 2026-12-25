@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, Mail, ExternalLink } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Calendar, ExternalLink, Mail, X } from 'lucide-react';
+import { BRAND } from '../data/site';
+import { EDITORIAL_EASE } from './Reveal';
 
-export const CALENDLY_URL = "https://calendly.com/shwetdutta/30min";
-export const DIRECT_EMAIL = "agencigrowofficial@gmail.com";
+export const CALENDLY_URL = BRAND.calendlyUrl;
+export const DIRECT_EMAIL = BRAND.email;
 
-// Global helper function to trigger the modal from anywhere in the app
 export const openBookingModal = () => {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
@@ -18,102 +19,88 @@ interface CalendlyModalProps {
 }
 
 const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose }) => {
-  // Prevent body scrolling when modal is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
-  }, [isOpen]);
-
-  // Handle escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
-          {/* Backdrop Blur */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Schedule a discovery call with AgenciGrow"
+          className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 dark-surface"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
+            className="fixed inset-0 bg-canvas/90 backdrop-blur-sm cursor-pointer"
           />
 
-          {/* Modal Card Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl bg-[#121215] border border-white/15 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh] text-white"
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+            className="relative z-10 w-full max-w-4xl bg-surface text-ivory border border-line rounded-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 sm:px-8 sm:py-5 border-b border-white/10 bg-[#16161a]">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
-                  <Calendar className="w-4 h-4 stroke-[2]" />
-                </div>
+            {/* Header */}
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 border-b border-line shrink-0">
+              <div className="flex items-center gap-3.5">
+                <span className="w-9 h-9 rounded-[2px] border border-line flex items-center justify-center text-ivory shrink-0">
+                  <Calendar className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                </span>
                 <div>
-                  <h3 className="text-sm sm:text-lg font-body font-medium text-white tracking-tight leading-snug">
+                  <h3 className="font-serif text-[1.55rem] sm:text-[1.75rem] leading-none text-ivory">
                     Schedule a Discovery Call
                   </h3>
-                  <p className="text-xs font-body text-gray-400 font-light hidden sm:block">
-                    30-min strategy session with AgenciGrow
+                  <p className="font-sans text-[12px] text-secondary mt-1">
+                    30-minute introductory conversation with AgenciGrow
                   </p>
                 </div>
               </div>
-
-              {/* Close Button */}
               <button
+                type="button"
                 onClick={onClose}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer min-h-[44px] min-w-[44px]"
-                aria-label="Close booking modal"
+                className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[2px] border border-line text-ivory hover:border-ivory/60 hover:bg-ivory/10 transition-colors cursor-pointer"
+                aria-label="Close booking dialog"
               >
-                <X className="w-5 h-5 stroke-[2]" />
+                <X className="w-5 h-5 stroke-[1.5]" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Modal Body - Embedded Calendly Iframe */}
-            <div className="relative w-full flex-1 bg-[#0A0A0B] min-h-[440px] xs:min-h-[500px] sm:min-h-[580px] overflow-hidden">
+            {/* Embedded Calendly */}
+            <div className="relative flex-1 min-h-[440px] sm:min-h-[560px] bg-canvas">
               <iframe
-                src={`${CALENDLY_URL}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=0a0a0b&text_color=ffffff&primary_color=ffffff`}
-                width="100%"
-                height="100%"
-                className="w-full h-full border-0 min-h-[440px] xs:min-h-[500px] sm:min-h-[580px]"
-                title="Schedule a Call with AgenciGrow"
+                src={`${BRAND.calendlyUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111111&text_color=f2f0ea&primary_color=f2f0ea`}
+                title="Schedule a 30-minute call with AgenciGrow"
+                className="w-full h-full border-0 min-h-[440px] sm:min-h-[560px]"
               />
             </div>
 
-            {/* Modal Footer */}
-            <div className="px-4 py-3 sm:px-8 sm:py-3.5 border-t border-white/10 bg-[#16161a] flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs font-body text-gray-400">
-              <span className="flex items-center gap-1.5 text-[11px] sm:text-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                AgenciGrow Growth Systems
-              </span>
-
+            {/* Footer */}
+            <div className="px-5 py-3.5 sm:px-7 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-secondary shrink-0">
+              <span>{BRAND.supportingLine}</span>
               <a
-                href={`mailto:${DIRECT_EMAIL}`}
-                className="inline-flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors underline-offset-4 hover:underline text-[11px] sm:text-xs py-1 min-h-[32px]"
+                href={`mailto:${BRAND.email}`}
+                className="inline-flex items-center gap-1.5 text-ivory hover:text-secondary transition-colors"
               >
-                <Mail className="w-3.5 h-3.5" />
-                <span>Prefer email? {DIRECT_EMAIL}</span>
-                <ExternalLink className="w-3 h-3 opacity-60" />
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Prefer email? {BRAND.email}</span>
+                <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
               </a>
             </div>
           </motion.div>
