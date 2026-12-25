@@ -2,7 +2,6 @@ import React from 'react';
 import { BRAND } from '../data/site';
 import SectionHeader from './SectionHeader';
 import { Reveal } from './Reveal';
-import ElectricLogo from './ElectricLogo';
 
 const About: React.FC = () => {
   return (
@@ -20,24 +19,12 @@ const About: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <Reveal className="lg:col-span-5">
-            <div className="mb-7 flex items-center gap-4">
-              <div className="w-24 h-24 md:w-28 md:h-28 shrink-0 -ml-3">
-                <ElectricLogo
-                  src={BRAND.logos.markForDark}
-                  alt="AgenciGrow brand mark"
-                  color="#F2F0EA"
-                  glowColor="#A7A9AC"
-                  scale={0.56}
-                  strands={4}
-                  bend={0.6}
-                  crackle={0.75}
-                  arcs={1}
-                  speed={2.5}
-                  interactive
-                  intensity={0.85}
-                  thickness={1.2}
-                />
-              </div>
+            <div className="mb-7 inline-flex items-center gap-4">
+              <img
+                src={BRAND.logos.markForDark}
+                alt="AgenciGrow brand mark"
+                className="w-11 h-11 object-contain shrink-0"
+              />
               <div className="border-l border-line pl-4">
                 <span className="eyebrow text-ivory block">AgenciGrow</span>
                 <span className="font-sans text-[12px] text-muted mt-1 block">
