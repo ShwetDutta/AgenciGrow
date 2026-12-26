@@ -49,12 +49,12 @@ export const CAPABILITIES = [
     number: '01',
     title: 'Strategy',
     summary:
-      'Clear direction before execution begins—defining where the brand sits, who it serves and how it enters the market.',
+      'Clear direction before execution begins, defining where the brand sits, who it serves and how it enters the market.',
     outcome: 'Clear direction and stronger decisions.',
     items: [
       'Brand and market positioning',
       'Market and audience research',
-      'Go-to-market strategy',
+      'Go to market strategy',
       'Marketing strategy',
     ],
     feedsInto: 'Informs every creative decision and message.',
@@ -77,11 +77,11 @@ export const CAPABILITIES = [
     number: '03',
     title: 'Technology',
     summary:
-      'Purpose-built web experiences, landing pages and integrations that turn attention into structured customer journeys.',
+      'Purpose built web experiences, landing pages and integrations that turn attention into structured customer journeys.',
     outcome: 'Effective digital experiences and infrastructure.',
     items: [
-      'Website and landing-page development',
-      'E-commerce experiences',
+      'Website and landing page development',
+      'Ecommerce experiences',
       'Integrations and automation',
       'Digital infrastructure',
     ],
@@ -123,7 +123,7 @@ export const APPROACH_STEPS = [
     number: '03',
     title: 'Build',
     description:
-      'Develop the creative, digital and technical foundations—from identity and content systems to responsive websites and connected infrastructure.',
+      'Develop the creative, digital and technical foundations, from identity and content systems to responsive websites and connected infrastructure.',
     focus: 'Creative · Web · Systems',
   },
   {
@@ -137,8 +137,32 @@ export const APPROACH_STEPS = [
     number: '05',
     title: 'Evolve',
     description:
-      'Use insights and performance data to improve the system continuously—refining what works, addressing bottlenecks and adapting as the business matures.',
+      'Use insights and performance data to improve the system continuously, refining what works, addressing bottlenecks and adapting as the business matures.',
     focus: 'Iteration · Insights · Refinement',
+  },
+] as const;
+
+export const FAQS = [
+  {
+    question: 'What does AgenciGrow do?',
+    answer:
+      'We are a digital marketing agency. We build websites and landing pages, run Google Ads and Meta Ads, manage social media and Google Business Profiles, work on SEO, and set up WhatsApp, CRM and AI automation.',
+  },
+  {
+    question: 'Where is AgenciGrow based?',
+    answer: 'We are based in Chennai and work with businesses across India.',
+  },
+  {
+    question: 'Who do you work with?',
+    answer: 'Local service businesses, startups and growing brands.',
+  },
+  {
+    question: 'Do you work on a monthly basis?',
+    answer: 'Yes. Ongoing marketing is handled on a monthly retainer.',
+  },
+  {
+    question: 'How do we get started?',
+    answer: 'Book a discovery call or email us with a few lines about your business.',
   },
 ] as const;
 
@@ -186,31 +210,31 @@ export const WORK_ASSETS = {
     carousel: [
       {
         src: '/assets/work/candles-and-wicks/carousel/1.webp',
-        caption: 'Slide 01 — Opening hook: framing what a trading algorithm actually is.',
+        caption: 'Slide 01, Opening hook: framing what a trading algorithm actually is.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/2.webp',
-        caption: 'Slide 02 — Educational carousel breakdown.',
+        caption: 'Slide 02, Educational carousel breakdown.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/3.webp',
-        caption: 'Slide 03 — Systematic thinking and rule-based structure.',
+        caption: 'Slide 03, Systematic thinking and rule based structure.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/4.webp',
-        caption: 'Slide 04 — Risk discipline and execution clarity.',
+        caption: 'Slide 04, Risk discipline and execution clarity.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/5.webp',
-        caption: 'Slide 05 — Translating concepts into repeatable rules.',
+        caption: 'Slide 05, Translating concepts into repeatable rules.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/6.webp',
-        caption: 'Slide 06 — Key takeaway for retail traders.',
+        caption: 'Slide 06, Key takeaway for retail traders.',
       },
       {
         src: '/assets/work/candles-and-wicks/carousel/7.webp',
-        caption: 'Slide 07 — Closing slide and funnel prompt.',
+        caption: 'Slide 07, Closing slide and funnel prompt.',
       },
     ],
   },
@@ -224,44 +248,44 @@ export const WORK_ASSETS = {
         src: '/assets/work/muscle-legacy/post1.webp',
         alt: 'Muscle Legacy vertical monochrome gym equipment collage featuring the brand mark',
         aspect: 'aspect-[9/16]',
-        label: 'Post 01 — Equipment Collage',
+        label: 'Post 01, Equipment Collage',
       },
       {
         src: '/assets/work/muscle-legacy/post2.webp',
         alt: 'Muscle Legacy dumbbell rack training floor photography',
         aspect: 'aspect-[4/5]',
-        label: 'Post 02 — Floor Photography',
+        label: 'Post 02, Floor Photography',
       },
       {
         src: '/assets/work/muscle-legacy/post3.webp',
         alt: 'Muscle Legacy landscape community graphic with headline United By Discipline',
         aspect: 'aspect-[16/9]',
-        label: 'Post 03 — Community Banner',
+        label: 'Post 03, Community Banner',
       },
       {
         src: '/assets/work/muscle-legacy/post4.webp',
-        alt: 'Muscle Legacy late-night gym mentality graphic',
+        alt: 'Muscle Legacy late night gym mentality graphic',
         aspect: 'aspect-[4/5]',
-        label: 'Post 04 — Mentality Feature',
+        label: 'Post 04, Mentality Feature',
       },
       {
         src: '/assets/work/muscle-legacy/post5.webp',
         alt: 'Muscle Legacy editorial graphic titled Project Relentless',
         aspect: 'aspect-[4/5]',
-        label: 'Post 05 — Brand Manifesto',
+        label: 'Post 05, Brand Manifesto',
       },
     ],
     videos: [
       {
         src: '/assets/work/muscle-legacy/video1.mp4',
         poster: '/assets/work/muscle-legacy/video1-poster.webp',
-        title: 'Muscle Legacy — Reel 01',
+        title: 'Muscle Legacy, Reel 01',
         subtitle: 'Equipment & atmosphere edit (9s · 9:16)',
       },
       {
         src: '/assets/work/muscle-legacy/video2.mp4',
         poster: '/assets/work/muscle-legacy/video2-poster.webp',
-        title: 'Muscle Legacy — Reel 02',
+        title: 'Muscle Legacy, Reel 02',
         subtitle: 'Brand identity reveal edit (11s · 9:16)',
       },
     ],

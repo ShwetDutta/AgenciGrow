@@ -130,7 +130,7 @@ const Footer: React.FC = () => {
           <a
             href="#top"
             onClick={scrollToTop}
-            aria-label="AgenciGrow — back to top"
+            aria-label="AgenciGrow, back to top"
             className="block w-full px-4 sm:px-8 lg:px-14 pt-8 pb-7 sm:pt-12 sm:pb-10 lg:pt-14 lg:pb-12 group"
           >
             <img

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Expand, Images, Play } from 'lucide-react';
 import { WORK_ASSETS } from '../../data/site';
 import { EDITORIAL_EASE, Reveal } from '../Reveal';
+import PhotoStackButton from './PhotoStackButton';
 import type { LightboxItem, VideoItem } from './MediaModals';
 
 interface CandlesAndWicksCaseProps {
@@ -13,11 +14,11 @@ interface CandlesAndWicksCaseProps {
 
 const DELIVERABLES = [
   'Brand and product positioning',
-  'Go-to-market strategy',
-  'Content-to-community funnel',
-  'Seven-pillar content strategy',
-  'Multi-platform content planning',
-  'Landing-page development',
+  'Go to market strategy',
+  'Content to community funnel',
+  'Seven pillar content strategy',
+  'Multi platform content planning',
+  'Landing page development',
   'Technical SEO implementation',
 ] as const;
 
@@ -34,7 +35,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
       src: assets.video,
       poster: assets.videoPoster,
       title: 'Candles & Wicks',
-      subtitle: 'Educational short-form content (52s · 16:9)',
+      subtitle: 'Educational short form content (52s · 16:9)',
     });
 
   return (
@@ -49,7 +50,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
             <span className="text-line">/</span>
             <span className="eyebrow text-muted">Trading Education &amp; Technology</span>
           </div>
-          <span className="eyebrow text-muted">Go-to-Market Foundation</span>
+          <span className="eyebrow text-muted">Go to Market Foundation</span>
         </div>
       </Reveal>
 
@@ -59,8 +60,8 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
             Candles &amp; Wicks
           </h3>
           <p className="font-sans text-[15px] md:text-[17px] leading-[1.6] text-secondary mt-5 max-w-[46ch]">
-            Building the go-to-market foundation and digital presence for a trading
-            education and systematic-trading technology brand.
+            Building the go to market foundation and digital presence for a trading
+            education and systematic trading technology brand.
           </p>
           <a
             href={assets.url}
@@ -76,8 +77,8 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
         <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8 space-y-6">
           <p className="font-sans text-[14px] md:text-[15px] leading-[1.68] text-secondary">
             Designed from the ground up as a connected system: clear educational
-            positioning, a structured seven-pillar content strategy moving readers
-            toward a community funnel, multi-platform planning, a dedicated landing
+            positioning, a structured seven pillar content strategy moving readers
+            toward a community funnel, multi platform planning, a dedicated landing
             page and technical SEO foundations.
           </p>
 
@@ -104,14 +105,14 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-line">
             <div>
               <span className="eyebrow text-metallic block mb-1.5">
-                Content-to-Community System
+                Content to Community System
               </span>
               <p className="font-sans text-[13px] sm:text-[14px] text-secondary">
                 <span className="hidden lg:inline">
                   Hover the profile or select an asset below to inspect the carousel and video.
                 </span>
                 <span className="lg:hidden">
-                  Tap below to browse the 7-slide carousel and video.
+                  Tap below to browse the 7 slide carousel and video.
                 </span>
               </p>
             </div>
@@ -122,7 +123,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                 className="inline-flex items-center gap-2 bg-ivory text-canvas px-4 py-2.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-secondary transition-colors cursor-pointer min-h-[40px]"
               >
                 <Images className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>View 7-Slide Carousel</span>
+                <span>View 7 Slide Carousel</span>
               </button>
               <button
                 type="button"
@@ -136,34 +137,35 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
           </div>
 
           <div className="relative flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-6 min-h-[420px] lg:min-h-[540px] py-2">
-            <motion.button
-              type="button"
-              onClick={() => onOpenCarousel(0)}
+            <motion.div
               animate={
                 socialHovered
                   ? { opacity: 1, x: 0, rotate: -3, scale: 1 }
-                  : { opacity: 0.42, x: 26, rotate: -1.5, scale: 0.94 }
+                  : { opacity: 0.85, x: 18, rotate: -1.5, scale: 0.96 }
               }
               transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-              className="hidden lg:flex flex-col text-left w-[240px] xl:w-[270px] shrink-0 bg-surface-tertiary border border-line rounded-[2px] overflow-hidden shadow-2xl hover:border-ivory/50 transition-colors cursor-pointer z-10 focus-visible:opacity-100"
-              aria-label="Open Candles and Wicks 7-slide carousel viewer"
+              className="hidden lg:block w-[240px] xl:w-[265px] shrink-0 z-10 px-2 pb-3"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
-                <img
-                  src={assets.carousel[0].src}
-                  alt="Candles & Wicks carousel cover slide"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-2.5 left-2.5 bg-canvas/85 text-ivory px-2 py-1 text-[9px] uppercase tracking-[0.12em] rounded-[2px] tabular-nums">
-                  01 / 07 Slides
+              <PhotoStackButton
+                images={assets.carousel.map((slide, idx) => ({
+                  src: slide.src,
+                  alt: `Candles & Wicks carousel slide ${idx + 1}`,
+                }))}
+                onClick={() => onOpenCarousel(0)}
+                ariaLabel="Open Candles and Wicks 7 slide carousel viewer"
+                aspectClassName="aspect-[4/5]"
+                footer={
+                  <div className="p-3.5 flex items-center justify-between bg-surface-tertiary border-t border-line">
+                    <span className="font-sans text-[12px] text-ivory">Educational Carousel</span>
+                    <Images className="w-3.5 h-3.5 text-metallic" aria-hidden="true" />
+                  </div>
+                }
+              >
+                <span className="absolute top-2.5 left-2.5 bg-canvas/85 backdrop-blur-sm border border-line/80 text-ivory px-2 py-1 text-[9px] uppercase tracking-[0.12em] rounded-[2px] tabular-nums">
+                  01 / 0{assets.carousel.length} Slides
                 </span>
-              </div>
-              <div className="p-3.5 flex items-center justify-between border-t border-line">
-                <span className="font-sans text-[12px] text-ivory">Educational Carousel</span>
-                <Images className="w-3.5 h-3.5 text-metallic" aria-hidden="true" />
-              </div>
-            </motion.button>
+              </PhotoStackButton>
+            </motion.div>
 
             <div className="relative z-20 w-full max-w-[300px] sm:max-w-[320px] shrink-0">
               <button
@@ -236,7 +238,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                         src: post.src,
                         alt: `Candles & Wicks post: ${post.title}`,
                         tag: 'Candles & Wicks · Visual Post',
-                        caption: `Editorial post graphic — ${post.title}.`,
+                        caption: `Editorial post graphic, ${post.title}.`,
                       })
                     }
                     className="aspect-[9/16] max-h-[175px] w-full overflow-hidden rounded-[2px] border border-white/20 hover:border-ivory/50 transition-colors cursor-zoom-in"
@@ -254,25 +256,28 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
             </motion.div>
           </div>
 
-          <div className="lg:hidden mt-8 pt-6 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenCarousel(0)}
-              className="text-left bg-surface-tertiary border border-line rounded-[2px] overflow-hidden cursor-pointer"
-            >
-              <div className="relative aspect-[4/5]">
-                <img
-                  src={assets.carousel[0].src}
-                  alt="Carousel cover slide"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
+          <div className="lg:hidden mt-8 pt-6 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="p-1.5">
+              <PhotoStackButton
+                compact
+                images={assets.carousel.map((slide, idx) => ({
+                  src: slide.src,
+                  alt: `Carousel slide ${idx + 1}`,
+                }))}
+                onClick={() => onOpenCarousel(0)}
+                ariaLabel="Open Candles and Wicks 7 slide carousel viewer"
+                aspectClassName="aspect-[4/5]"
+                footer={
+                  <span className="block px-2.5 py-2 text-[11px] text-ivory bg-surface-tertiary border-t border-line">
+                    Carousel
+                  </span>
+                }
+              >
                 <span className="absolute bottom-2 left-2 bg-canvas/85 text-ivory px-2 py-0.5 text-[9px] uppercase tracking-[0.1em] rounded-[2px]">
                   7 Slides
                 </span>
-              </div>
-              <span className="block px-2.5 py-2 text-[11px] text-ivory">Carousel</span>
-            </button>
+              </PhotoStackButton>
+            </div>
 
             <button
               type="button"
@@ -301,7 +306,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   src: assets.post1,
                   alt: 'Candles & Wicks post: Planned Risk',
                   tag: 'Candles & Wicks · Visual Post',
-                  caption: 'Editorial post graphic — Planned Risk.',
+                  caption: 'Editorial post graphic, Planned Risk.',
                 })
               }
               className="text-left bg-surface-tertiary border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
@@ -324,7 +329,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   src: assets.post2,
                   alt: 'Candles & Wicks post: Priced In',
                   tag: 'Candles & Wicks · Visual Post',
-                  caption: 'Editorial post graphic — Priced In.',
+                  caption: 'Editorial post graphic, Priced In.',
                 })
               }
               className="text-left bg-surface-tertiary border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
@@ -396,7 +401,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   src: assets.mobile,
                   alt: 'Candles & Wicks mobile landing page',
                   tag: 'Candles & Wicks · Mobile Website',
-                  caption: 'Responsive mobile experience for early-access enquiries.',
+                  caption: 'Responsive mobile experience for early access enquiries.',
                 })
               }
               className="w-full flex-1 flex flex-col text-left bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"
@@ -463,7 +468,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
                   src: assets.process,
                   alt: 'Candles & Wicks process and methodology section',
                   tag: 'Candles & Wicks · Process Section',
-                  caption: 'Five-stage methodology section: Research, Build, Test, Forward-test and Share.',
+                  caption: 'Five stage methodology section: Research, Build, Test, Forward test and Share.',
                 })
               }
               className="w-full block border border-line rounded-[2px] overflow-hidden bg-canvas cursor-zoom-in"
@@ -471,7 +476,7 @@ const CandlesAndWicksCase: React.FC<CandlesAndWicksCaseProps> = ({
             >
               <img
                 src={assets.process}
-                alt="Candles & Wicks process section highlighting Research, Build, Test, Forward-test and Share"
+                alt="Candles & Wicks process section highlighting Research, Build, Test, Forward test and Share"
                 loading="lazy"
                 className="w-full h-auto block transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.015]"
               />

@@ -29,7 +29,7 @@ const Approach: React.FC = () => {
         <SectionHeader
           index="04"
           label="Approach"
-          meta="5-Stage Process"
+          meta="5 Stage Process"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -42,7 +42,7 @@ const Approach: React.FC = () => {
                 How the work <em className="italic text-secondary">gets done.</em>
               </h2>
               <p className="font-sans text-[14px] md:text-[15px] leading-[1.68] text-secondary mt-5 max-w-[40ch]">
-                Every engagement follows a clear, repeatable sequence—moving from
+                Every engagement follows a clear, repeatable sequence, moving from
                 research and definition into disciplined build, execution and
                 continuous refinement.
               </p>
@@ -83,7 +83,7 @@ const Approach: React.FC = () => {
                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
                       <div className="flex items-baseline gap-3.5">
                         <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted tabular-nums">
-                          {step.number} —
+                          {step.number},
                         </span>
                         <h3 className="font-serif text-[2rem] md:text-[2.35rem] leading-[1.05] text-ivory">
                           {step.title}

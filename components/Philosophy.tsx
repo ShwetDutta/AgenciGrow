@@ -10,28 +10,28 @@ const PHILOSOPHY_CARDS = [
     indexLabel: '01',
     label: 'Strategy',
     src: '/assets/philosophy/strategy.webp',
-    alt: 'Strategy — chess pieces representing clear positioning and market direction',
+    alt: 'Strategy, chess pieces representing clear positioning and market direction',
   },
   {
     id: 'creativity-1',
     indexLabel: '02',
     label: 'Creativity',
     src: '/assets/philosophy/creativity.webp',
-    alt: 'Creativity — tactile books and manuscripts representing craft and communication',
+    alt: 'Creativity, tactile books and manuscripts representing craft and communication',
   },
   {
     id: 'technology-1',
     indexLabel: '03',
     label: 'Technology',
     src: '/assets/philosophy/technology.webp',
-    alt: 'Technology — monochrome kinetic monitor sculpture representing digital infrastructure',
+    alt: 'Technology, monochrome kinetic monitor sculpture representing digital infrastructure',
   },
   {
     id: 'growth-1',
     indexLabel: '04',
     label: 'Growth',
     src: '/assets/philosophy/growth.webp',
-    alt: 'Growth — monochrome light beam and hand representing reach and momentum',
+    alt: 'Growth, monochrome light beam and hand representing reach and momentum',
   },
 ] as const;
 

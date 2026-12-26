@@ -28,7 +28,7 @@ const SelectedWork: React.FC = () => {
   const openCandlesCarousel = (startIndex = 0) => {
     setActiveCarousel({
       slides: WORK_ASSETS.candlesAndWicks.carousel,
-      title: 'Candles & Wicks — Carousel',
+      title: 'Candles & Wicks, Carousel',
       fit: 'portrait',
       index: startIndex,
     });
@@ -40,7 +40,7 @@ const SelectedWork: React.FC = () => {
         src: post.src,
         caption: post.label,
       })),
-      title: 'Muscle Legacy — Content Archive',
+      title: 'Muscle Legacy, Content Archive',
       fit: 'natural',
       index: startIndex,
     });
@@ -73,7 +73,7 @@ const SelectedWork: React.FC = () => {
             <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9">
               <p className="font-sans text-[14px] md:text-[15px] leading-[1.65] text-secondary">
                 Three engagements spanning local service infrastructure, trading
-                education go-to-market systems and fitness brand content—presented
+                education go to market systems and fitness brand content, presented
                 with actual assets and without inflated metrics.
               </p>
             </Reveal>

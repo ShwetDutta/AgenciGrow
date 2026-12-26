@@ -6,6 +6,7 @@ import SelectedWork from './components/SelectedWork';
 import Capabilities from './components/Capabilities';
 import Approach from './components/Approach';
 import About from './components/About';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CalendlyModal from './components/CalendlyModal';
@@ -43,6 +44,7 @@ const App: React.FC = () => {
         <Capabilities />
         <Approach />
         <About />
+        <FAQ />
         <Contact onOpenBooking={() => setIsBookingOpen(true)} />
       </main>
 

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Expand, Images, Layers } from 'lucide-react';
 import { WORK_ASSETS } from '../../data/site';
 import { EDITORIAL_EASE, Reveal } from '../Reveal';
+import PhotoStackButton from './PhotoStackButton';
 import type { LightboxItem } from './MediaModals';
 
 interface MuscleLegacyCaseProps {
@@ -15,7 +16,6 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
   onOpenCarousel,
 }) => {
   const assets = WORK_ASSETS.muscleLegacy;
-  const coverPost = assets.posts[0];
   const [archiveHovered, setArchiveHovered] = useState(false);
 
   return (
@@ -58,7 +58,7 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
         <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8 space-y-5">
           <p className="font-sans text-[14px] md:text-[15px] leading-[1.68] text-secondary">
             An editorial archive showcasing website design, social graphics and
-            short-form video reels produced around the brand’s existing identity.
+            short form video reels produced around the brand’s existing identity.
             Please note that the brand’s Instagram account is no longer active.
           </p>
 
@@ -120,7 +120,7 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
               className="inline-flex items-center gap-2 bg-ivory text-canvas px-4 py-2.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.08em] hover:bg-secondary transition-colors cursor-pointer min-h-[40px]"
             >
               <Images className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>View {assets.posts.length}-Post Carousel</span>
+              <span>View {assets.posts.length} Post Carousel</span>
             </button>
           </div>
 
@@ -150,20 +150,17 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
               </div>
             </motion.div>
 
-            {/* Center Post 01 Cover — Click to open 5-post FlexCarousel modal */}
-            <div className="relative z-20 w-full max-w-[290px] sm:max-w-[310px] shrink-0">
-              <button
-                type="button"
+            {/* Center Stacked Photo Deck — Click to open 5-post FlexCarousel modal */}
+            <div className="relative z-20 w-full max-w-[270px] sm:max-w-[295px] shrink-0 px-3 py-3">
+              <PhotoStackButton
+                images={assets.posts.map((post) => ({
+                  src: post.src,
+                  alt: post.alt,
+                }))}
                 onClick={() => onOpenCarousel(0)}
-                className="group relative w-full block aspect-[9/16] max-h-[520px] rounded-[4px] overflow-hidden border border-line bg-black shadow-[0_24px_64px_rgba(0,0,0,0.65)] hover:border-ivory/50 transition-colors cursor-pointer text-left"
-                aria-label={`Open ${assets.posts.length}-post Muscle Legacy carousel viewer`}
+                ariaLabel={`Open ${assets.posts.length} post Muscle Legacy carousel viewer`}
+                aspectClassName="aspect-[9/16] max-h-[500px]"
               >
-                <img
-                  src={coverPost.src}
-                  alt={coverPost.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover block transition-transform duration-[600ms] ease-editorial group-hover:scale-[1.03]"
-                />
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
@@ -181,7 +178,7 @@ const MuscleLegacyCase: React.FC<MuscleLegacyCaseProps> = ({
                   </span>
                   <Layers className="w-3.5 h-3.5 opacity-90" aria-hidden="true" />
                 </div>
-              </button>
+              </PhotoStackButton>
             </div>
 
             {/* Right Silent Auto-Playing Video */}

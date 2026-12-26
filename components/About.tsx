@@ -47,11 +47,11 @@ const About: React.FC = () => {
             <p className="font-sans text-[16px] md:text-[18px] leading-[1.6] text-ivory">
               We partner with established businesses, startups and emerging brands
               that value considered direction and dependable digital foundations
-              over vanity metrics and short-term hype.
+              over vanity metrics and short term hype.
             </p>
             <p className="font-sans text-[14px] md:text-[15px] leading-[1.68] text-secondary">
-              Every decision—from positioning and visual craft to technical build
-              and distribution—is structured around clear commercial objectives
+              Every decision, from positioning and visual craft to technical build
+              and distribution, is structured around clear commercial objectives
               and transparent documentation of what actually gets built.
             </p>
           </Reveal>

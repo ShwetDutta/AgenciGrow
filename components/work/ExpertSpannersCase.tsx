@@ -134,7 +134,7 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
                       src: assets.workshop,
                       alt: 'Expert Spanners automotive service workshop bays',
                       tag: 'Expert Spanners · Workshop',
-                      caption: 'On-site workshop photography documenting the real automotive facility.',
+                      caption: 'On site workshop photography documenting the real automotive facility.',
                     })
                   }
                   className="w-full block relative overflow-hidden border border-line rounded-[2px] bg-surface-tertiary cursor-zoom-in"
@@ -161,7 +161,7 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
                     03 / Location
                   </span>
                   <p className="font-serif text-[1.5rem] leading-[1.12] text-ivory mb-2.5">
-                    On-site workshop photography
+                    On site workshop photography
                   </p>
                   <p className="font-sans text-[13px] leading-[1.6] text-secondary">
                     Authentic facility documentation captured for the website and
@@ -175,7 +175,7 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
                       src: assets.workshop,
                       alt: 'Expert Spanners automotive service workshop bays',
                       tag: 'Expert Spanners · Workshop',
-                      caption: 'On-site workshop photography documenting the real automotive facility.',
+                      caption: 'On site workshop photography documenting the real automotive facility.',
                     })
                   }
                   className="mt-4 pt-3 border-t border-line-subtle w-full flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.08em] text-ivory hover:text-secondary transition-colors cursor-pointer"
@@ -198,7 +198,7 @@ const ExpertSpannersCase: React.FC<ExpertSpannersCaseProps> = ({
                   src: assets.mobile,
                   alt: 'Expert Spanners mobile website view',
                   tag: 'Expert Spanners · Mobile Website',
-                  caption: 'Mobile-first layout for quick service discovery and booking.',
+                  caption: 'Mobile first layout for quick service discovery and booking.',
                 })
               }
               className="w-full text-left flex-1 flex flex-col bg-surface border border-line rounded-[2px] overflow-hidden cursor-zoom-in"

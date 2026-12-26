@@ -16,42 +16,42 @@ const HERO_MASK_POSTER_SRC = '/assets/pinterest-video-poster.webp';
 const HERO_CAROUSEL_ITEMS: CircularCarouselItem[] = [
   {
     src: '/assets/hero-carousel/alex-tyan-y5d-wGKTkek-unsplash.webp',
-    alt: 'Editorial monochrome photography — Alex Tyan',
+    alt: 'Editorial monochrome photography, Alex Tyan',
     title: 'Frame 01',
   },
   {
     src: '/assets/hero-carousel/brands-people-V9zInThgKa4-unsplash.webp',
-    alt: 'Editorial monochrome photography — Brands & People',
+    alt: 'Editorial monochrome photography, Brands & People',
     title: 'Frame 02',
   },
   {
     src: '/assets/hero-carousel/dhruv-weaver-DtNOKuodKD4-unsplash.webp',
-    alt: 'Editorial monochrome photography — Dhruv Weaver',
+    alt: 'Editorial monochrome photography, Dhruv Weaver',
     title: 'Frame 03',
   },
   {
     src: '/assets/hero-carousel/mauro-lima-b5YlVPjRH3A-unsplash.webp',
-    alt: 'Editorial monochrome photography — Mauro Lima',
+    alt: 'Editorial monochrome photography, Mauro Lima',
     title: 'Frame 04',
   },
   {
     src: '/assets/hero-carousel/mohamed-marey-C299ajcFPm0-unsplash.webp',
-    alt: 'Editorial monochrome photography — Mohamed Marey',
+    alt: 'Editorial monochrome photography, Mohamed Marey',
     title: 'Frame 05',
   },
   {
     src: '/assets/hero-carousel/mykhaylo-kopyt-Y2BWnBlrMdI-unsplash.webp',
-    alt: 'Editorial monochrome photography — Mykhaylo Kopyt',
+    alt: 'Editorial monochrome photography, Mykhaylo Kopyt',
     title: 'Frame 06',
   },
   {
     src: '/assets/hero-carousel/phil-desforges-ow1mML1sOi0-unsplash.webp',
-    alt: 'Editorial monochrome photography — Phil Desforges',
+    alt: 'Editorial monochrome photography, Phil Desforges',
     title: 'Frame 07',
   },
   {
     src: '/assets/hero-carousel/shio-yang-b6i9pe16pAg-unsplash.webp',
-    alt: 'Editorial monochrome photography — Shio Yang',
+    alt: 'Editorial monochrome photography, Shio Yang',
     title: 'Frame 08',
   },
 ];
@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
       <img
         data-hero-bg
         src={HERO_BG_SRC}
-        alt="Monochrome misty S-wave architectural light and shadow composition"
+        alt="Monochrome misty S wave architectural light and shadow composition"
         className="pointer-events-none absolute inset-0 w-full h-full object-cover object-[62%_center] sm:object-[56%_center] lg:object-center select-none"
         loading="eager"
         decoding="async"

@@ -68,7 +68,7 @@ const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose }) => {
                     Schedule a Discovery Call
                   </h3>
                   <p className="font-sans text-[12px] text-secondary mt-1">
-                    30-minute introductory conversation with AgenciGrow
+                    30 minute introductory conversation with AgenciGrow
                   </p>
                 </div>
               </div>
@@ -86,7 +86,7 @@ const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose }) => {
             <div className="relative flex-1 min-h-[440px] sm:min-h-[560px] bg-canvas">
               <iframe
                 src={`${BRAND.calendlyUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111111&text_color=f2f0ea&primary_color=f2f0ea`}
-                title="Schedule a 30-minute call with AgenciGrow"
+                title="Schedule a 30 minute call with AgenciGrow"
                 className="w-full h-full border-0 min-h-[440px] sm:min-h-[560px]"
               />
             </div>
