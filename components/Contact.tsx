@@ -7,12 +7,12 @@ import {
   Calendar,
   Check,
   CheckCircle2,
-  Loader2,
   Mail,
 } from 'lucide-react';
 import { BRAND } from '../data/site';
 import SectionHeader from './SectionHeader';
 import { EDITORIAL_EASE, Reveal } from './Reveal';
+import FoldSend, { FoldSendHandle } from './FoldSend';
 
 interface ContactProps {
   onOpenBooking: () => void;
@@ -100,6 +100,8 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
 
   const inFlightRef = useRef(false);
   const advanceTimerRef = useRef<number | null>(null);
+  const successTimerRef = useRef<number | null>(null);
+  const foldSendRef = useRef<FoldSendHandle | null>(null);
   const questionHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const pendingFocusRef = useRef(false);
 
@@ -108,6 +110,9 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
     return () => {
       if (advanceTimerRef.current !== null) {
         window.clearTimeout(advanceTimerRef.current);
+      }
+      if (successTimerRef.current !== null) {
+        window.clearTimeout(successTimerRef.current);
       }
     };
   }, []);
@@ -197,10 +202,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
     return lines.join('\n');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (inFlightRef.current || submitting) return;
-
+  const validateContactFields = (): boolean => {
     const cleanName = name.trim();
     const cleanEmail = email.trim();
     const nextErrors: FieldErrors = {};
@@ -215,14 +217,20 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
       setSubmitError('');
-      return;
+      return false;
     }
 
     setFieldErrors({});
     setSubmitError('');
-    setSubmitting(true);
-    inFlightRef.current = true;
+    return true;
+  };
 
+  const sendEnquiry = async (): Promise<void> => {
+    if (inFlightRef.current) return;
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+
+    inFlightRef.current = true;
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -248,23 +256,44 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
 
       if (!response.ok || !data.ok) {
         if (data.partial && data.error) {
-          setSubmitError(data.error);
-          return;
+          throw new Error(data.error);
         }
-        setSubmitError(
+        throw new Error(
           `Your enquiry was not sent. Please try again, or email ${BRAND.email}.`
         );
-        return;
       }
-
-      setSubmitted(true);
-    } catch {
-      setSubmitError(
-        `Your enquiry was not sent. Please try again, or email ${BRAND.email}.`
-      );
     } finally {
-      setSubmitting(false);
       inFlightRef.current = false;
+    }
+  };
+
+  const handleSendSuccess = () => {
+    if (successTimerRef.current !== null) {
+      window.clearTimeout(successTimerRef.current);
+    }
+    successTimerRef.current = window.setTimeout(() => {
+      successTimerRef.current = null;
+      setSubmitted(true);
+    }, prefersReducedMotion ? 150 : 950);
+  };
+
+  const handleSendError = (reason: unknown) => {
+    const message =
+      reason instanceof Error && reason.message
+        ? reason.message
+        : `Your enquiry was not sent. Please try again, or email ${BRAND.email}.`;
+    setSubmitError(message);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    foldSendRef.current?.trigger();
+  };
+
+  const handleStep7KeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+      e.preventDefault();
+      foldSendRef.current?.trigger();
     }
   };
 
@@ -635,7 +664,10 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
                         )}
 
                         {step === 7 && (
-                          <div className="flex-1 flex flex-col justify-between gap-5">
+                          <div
+                            className="flex-1 flex flex-col justify-between gap-5"
+                            onKeyDown={handleStep7KeyDown}
+                          >
                             <div className="space-y-4">
                               <h3
                                 ref={setHeadingRef}
@@ -789,23 +821,28 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
                               )}
                             </div>
 
-                            <button
-                              type="submit"
-                              disabled={submitting}
-                              className="btn-primary w-full cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
-                            >
-                              {submitting ? (
-                                <>
-                                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                                  <span>Sending...</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span>Send enquiry</span>
-                                  <ArrowUpRight className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                                </>
-                              )}
-                            </button>
+                            <FoldSend
+                              ref={foldSendRef}
+                              beforeSend={validateContactFields}
+                              onSend={sendEnquiry}
+                              onSuccess={handleSendSuccess}
+                              onError={handleSendError}
+                              onPendingChange={setSubmitting}
+                              label="Send enquiry"
+                              pendingLabel="Sending"
+                              successLabel="Sent"
+                              retryLabel="Try again"
+                              background="#F2F0EA"
+                              color="#171716"
+                              successColor="#1F6B4E"
+                              errorColor="#9E2A2B"
+                              width="100%"
+                              height={48}
+                              radius={2}
+                              foldDuration={480}
+                              flightDuration={570}
+                              resetDelay={1700}
+                            />
                           </div>
                         )}
                       </motion.div>
