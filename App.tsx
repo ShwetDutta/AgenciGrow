@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Philosophy from './components/Philosophy';
@@ -14,6 +14,11 @@ import Preloader from './components/Preloader';
 
 const App: React.FC = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+  // Reveal #root only after React has committed and replaced prerendered HTML
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('js-boot');
+  }, []);
 
   useEffect(() => {
     const handleOpenModal = () => setIsBookingOpen(true);

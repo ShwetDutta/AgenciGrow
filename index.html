@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
 
-  <!-- Prevent flash of unstyled prerendered HTML before React & CSS load -->
+  <!-- Prevent flash of unstyled prerendered HTML before React commits -->
   <style>
     html.js-boot,
     html.js-boot body {
       margin: 0;
       background-color: #000000 !important;
       color: #F2F0EA;
+      overflow: hidden;
     }
-    html.js-boot #root > main,
-    html.js-boot #root > footer {
+    html.js-boot #root {
       display: none !important;
     }
   </style>
